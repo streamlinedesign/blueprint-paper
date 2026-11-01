@@ -1,7 +1,5 @@
 # Blueprint Paper
 
-Blueprint Paper has moved into the Streamline design system (streamlinedesign/design-system), which carries every component here re-cut on the system's tokens. This repo stays for the v1 docs and the pinned CDN links; new work goes there.
-
 A blueprint-themed, CSS-first UI kit. Navy paper, pale ink, one monospace face, and controls whose state you can read from the line work: hollow is off, filled is on. No JavaScript required for any component. Version 1.0: names are frozen.
 
 Docs and live examples: https://streamlinedesign.github.io/blueprint-paper/

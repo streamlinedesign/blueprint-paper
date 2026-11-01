@@ -2,7 +2,6 @@
 
 ## Now
 
-- Archive the repository on GitHub once homepage and blueprint-logic-board point at design-system@v0.2.0
 - Run make configure-repo once
 
 ## Next

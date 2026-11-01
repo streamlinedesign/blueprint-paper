@@ -120,13 +120,13 @@ run it, and what is still open. No marketing language.
 
 ## This project
 
-**blueprint-paper** is retired. It was a CSS-first UI kit (navy paper, pale
-ink, one monospace face, state in the line work). Every component here has
-moved into `streamlinedesign/design-system`, re-cut on the system's tokens.
-This repo stays for the v1 docs site and the pinned CDN links
-(`blueprint-paper@v1.0.1/dist/...`) that older projects still use.
+**blueprint-paper** is a CSS-first UI kit of its own: navy paper, pale ink,
+one monospace face, state in the line work. It is not the Streamline design
+system and does not follow its colour or type rules; the Style section above
+applies to Streamline projects, and this kit is what some of them consumed
+before the system existed. The system borrowed its switch, corners, marks,
+measure and hatching; both kits now evolve on their own.
 
-- No new components are added here. A fix only if a pinned consumer needs it.
 - Port 4139 for the docs dev server (`make dev` serves `docs/`). 4130 is
   design-system's.
 - `make build` runs `scripts/build.mjs` (src/ -> dist/ and docs/); `dist/`
@@ -136,5 +136,4 @@ This repo stays for the v1 docs site and the pinned CDN links
   and there is no auto-pr.yml: a `claude/*` push needs its PR opened by
   hand. Releases go through `npm version` and the Release workflow, see
   CONTRIBUTING.md.
-- Open: archive the repository on GitHub once homepage and
-  blueprint-logic-board point at design-system@v0.2.0.
+- Consumers pin `blueprint-paper@v1.0.1/dist/...` on jsDelivr.
