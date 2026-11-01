@@ -41,6 +41,12 @@ jobs:
         run: |
           v="${GITHUB_REF_NAME#v}"
           awk -v v="$v" '/^## \[/{p = index($0, "[" v "]") > 0} p' CHANGELOG.md | tail -n +2 > notes.md
-          gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file notes.md dist/blueprint-paper.css dist/blueprint-paper.min.css dist/blueprint-paper.js
+          # the release may already exist when the tag was made from the Releases page
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release edit "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file notes.md
+            gh release upload "${GITHUB_REF_NAME}" --clobber dist/blueprint-paper.css dist/blueprint-paper.min.css dist/blueprint-paper.js
+          else
+            gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file notes.md dist/blueprint-paper.css dist/blueprint-paper.min.css dist/blueprint-paper.js
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
