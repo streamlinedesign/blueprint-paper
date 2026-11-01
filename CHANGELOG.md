@@ -2,6 +2,13 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Until 1.0, minor versions may rename things.
 
+## [1.0.1] - 2026-11-01
+
+### Fixed
+- Tooltips sit above sticky bars and overlays (z-index 40, above toasts at 30 and menus at 20). Before, a tooltip near a sticky header was cut off behind it.
+- iOS Safari no longer zooms the page when an input, textarea or select gets focus: on iOS only, controls use 16px type. Other platforms keep the designed scale.
+- Release workflow stages on npm (`npm stage publish`) instead of publishing directly; a maintainer approves with `npm stage approve`.
+
 ## [1.0.0] - 2026-11-01
 
 Names are frozen. From here, a rename is a major version.

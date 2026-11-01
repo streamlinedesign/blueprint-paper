@@ -24,6 +24,11 @@
 .bp-input:disabled, .bp-textarea:disabled, .bp-select:disabled { opacity: .4; cursor: default; }
 .bp-input:read-only:not(:disabled) { border-style: dashed; border-color: var(--bp-ink-62); }
 .bp-input--sm, .bp-select--sm { min-height: var(--bp-control-sm); padding: 0 var(--bp-3); font-size: var(--bp-text-sm); }
+/* iOS Safari zooms the page when a focused control is set below 16px. Only iOS does this,
+   so only iOS gets the bigger type; everywhere else the scale stays as designed. */
+@supports (-webkit-touch-callout: none) {
+  .bp-input, .bp-textarea, .bp-select, .bp-input--sm, .bp-select--sm { font-size: 16px; }
+}
 .bp-textarea { min-height: 120px; padding: var(--bp-3) var(--bp-4); resize: vertical; }
 .bp-select {
   padding-right: calc(var(--bp-4) * 2 + 12px); cursor: pointer;

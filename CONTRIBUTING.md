@@ -42,4 +42,4 @@ npm version minor      # or patch / major: bumps package.json, commits, tags vX.
 git push --follow-tags
 ```
 
-The Release workflow checks the tag against `package.json`, builds, lints, tests, publishes to npm with provenance, and creates a GitHub release with the changelog section for that version attached. It publishes to npm only when an `NPM_TOKEN` repository secret exists, and creates the GitHub release either way.
+The Release workflow checks the tag against `package.json`, builds, lints, tests, stages the version on npm with provenance, and creates a GitHub release with the changelog section for that version attached. It stages on npm only when an `NPM_TOKEN` repository secret exists (a granular token with read and write on the package; stage-only is enough), and creates the GitHub release either way. A staged version is not live until a maintainer approves it: `npm stage list`, then `npm stage approve <stage-id> --otp <code>`, or the Staged Packages tab on npmjs.com.

@@ -1,10 +1,13 @@
 /* Blueprint Paper · tooltip, pure CSS
    <button class="bp-btn bp-tooltip" data-tooltip="Issue this revision">Issue</button>
    Shows on hover and keyboard focus. Position: default above; --below --left --right.
-   Short labels only; for anything longer, put the text on the page. */
+   Short labels only; for anything longer, put the text on the page.
+   Layering: tooltip 40 > toast 30 > menu 20, so a tooltip is never hidden by a sticky bar
+   or an open overlay. Note: a parent with overflow: hidden/auto (table wrap, pre) clips it;
+   put the tooltip host outside such a box. */
 .bp-tooltip { position: relative; }
 .bp-tooltip::after {
-  content: attr(data-tooltip); position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 8px);
+  content: attr(data-tooltip); position: absolute; z-index: 40; left: 50%; bottom: calc(100% + 8px);
   transform: translate(-50%, 4px);
   padding: 5px var(--bp-2); border: var(--bp-line) var(--bp-line-style) var(--bp-ink);
   background: var(--bp-ground); color: var(--bp-ink);
