@@ -1,7 +1,8 @@
 # Publishes to npm and cuts a GitHub release when a version tag is pushed:
 #   npm version minor        (bumps package.json, commits, tags vX.Y.Z)
 #   git push --follow-tags
-# Needs an NPM_TOKEN repository secret (an npm "automation" token).
+# Publishes to npm only when an NPM_TOKEN repository secret (an npm "automation" token) exists;
+# the GitHub release is created either way.
 name: Release
 on:
   push:
@@ -12,6 +13,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,8 +32,10 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - name: Publish to npm
+        if: env.NPM_TOKEN != ''
         run: npm publish --provenance --access public
         env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Release notes from the changelog
         run: |

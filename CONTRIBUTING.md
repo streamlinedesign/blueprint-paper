@@ -35,11 +35,11 @@ This file is the rulebook. If a change follows it, it belongs; if it needs an ex
 
 ## Releasing
 
-Versions follow semver. The version sits at 0.9.x until 1.0: changes go under `## [Unreleased]` in the changelog, patch releases are fine, and 1.0 is the moment names freeze. To release:
+Versions follow semver, and since 1.0 names are frozen: a rename is a major version. Changes go under `## [Unreleased]` in the changelog until they ship. To release:
 
 ```sh
 npm version minor      # or patch / major: bumps package.json, commits, tags vX.Y.Z
 git push --follow-tags
 ```
 
-The Release workflow checks the tag against `package.json`, builds, lints, tests, publishes to npm with provenance, and creates a GitHub release with the changelog section for that version attached. It needs an `NPM_TOKEN` repository secret.
+The Release workflow checks the tag against `package.json`, builds, lints, tests, publishes to npm with provenance, and creates a GitHub release with the changelog section for that version attached. It publishes to npm only when an `NPM_TOKEN` repository secret exists, and creates the GitHub release either way.

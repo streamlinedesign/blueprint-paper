@@ -1,6 +1,6 @@
 # Blueprint Paper
 
-A blueprint-themed, CSS-first UI kit. Navy paper, pale ink, one monospace face, and controls whose state you can read from the line work: hollow is off, filled is on. No JavaScript required for any component.
+A blueprint-themed, CSS-first UI kit. Navy paper, pale ink, one monospace face, and controls whose state you can read from the line work: hollow is off, filled is on. No JavaScript required for any component. Version 1.0: names are frozen.
 
 Docs and live examples: https://streamlinedesign.github.io/blueprint-paper/
 
@@ -53,7 +53,9 @@ The toast stack is inspired by the shadcn/ui toast ([Sonner](https://sonner.emil
 
 ## Themes
 
-Blueprint (navy paper) is the default. For whiteprint (pale paper, navy ink), put `data-theme="whiteprint"` on `<html>`, or `bp-whiteprint` on any `.bp-sheet`.
+Blueprint (navy paper) is the default. For whiteprint (pale paper, navy ink), put `data-theme="whiteprint"` on `<html>`, or `bp-whiteprint` on any `.bp-sheet`. Your own theme sets two colors, `--bp-paper` and `--bp-pen`; everything else derives from them.
+
+Line work: `.bp-dashed` makes a subtree dashed, `.bp-corners` draws only the corners of an element's outline, `.bp-invert` swaps ink and paper.
 
 ## Develop
 

@@ -17,6 +17,8 @@ jobs:
         run: npm run check
       - name: Lint (naming and CSS hygiene)
         run: npm run lint
-      - run: npx playwright install --with-deps chromium
-      - name: Overflow, console and accessibility checks
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - name: Overflow, console and accessibility checks in three engines
         run: npm test
+        env:
+          BP_BROWSERS: chromium,webkit,firefox

@@ -2,17 +2,18 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Until 1.0, minor versions may rename things.
 
-## [Unreleased]
+## [1.0.0] - 2026-11-01
 
-The version stays at 0.9 until 1.0; changes land here in the meantime.
+Names are frozen. From here, a rename is a major version.
 
 ### Added
+- Tests run in Chromium, WebKit and Firefox in CI (`BP_BROWSERS` locally).
+- Docs favicon.
 - Overlays lift: menus, popovers, dialogs, drawers and toasts carry `--bp-lift`, a 6px paper halo and a shadow line 4px down-right (lab pick D).
 - Cards that are links or buttons invert on hover (ink and paper swap); `.bp-card--hover` for a card you make interactive yourself.
 - `.bp-invert` swaps ink and paper for a subtree. `.bp-corners` draws only the four corners of an element's outline (`--bp-corner` length, `--bold`).
 - Tokens: `--bp-paper` and `--bp-pen` are the two colors a theme sets; `--bp-ground` and `--bp-ink` derive from them, and the ink ramp re-derives wherever ink changes.
 - Docs: a Line work section (solid, dashed, corners, invert, lift).
-- `docs/lab.html`: elevation and hover candidates side by side (flat, halo, offset line, double rule, hatch, soft shadow; fill, bold line, lift, invert, underline, corner marks) to pick from before they enter the kit.
 - `.bp-dashed` (or `data-line="dashed"`) makes a subtree's line work dashed via `--bp-line-style`. Switch tracks and dimension lines stay solid.
 - A root `index.html` that forwards to `docs/`, so GitHub Pages works whether its source is the Docs workflow or the main branch.
 - Progress: solid or hatched fill, indeterminate sliding hatch, `--sm` `--lg`, value label.
@@ -28,6 +29,8 @@ The version stays at 0.9 until 1.0; changes land here in the meantime.
 - Vertical switch moved the wrong edge first, so it squashed instead of stretching. It now moves exactly like the horizontal one turned 90°, and a keyboard flip is instant on it too.
 
 ### Changed
+- Hover, decided: buttons keep the 20% ink wash, table rows the 9% wash, menu items invert, cards that are links invert. The elevation lab that held the candidates is retired.
+- The release workflow publishes to npm only when `NPM_TOKEN` is set, and creates the GitHub release either way.
 - Tokens: the ink ramp (`--bp-ink-78/62/20/09`) is derived from `--bp-ink` with `color-mix()`, so a theme sets two colors and the rest follows; whiteprint lost its four hard-coded rgba lines. Line tokens are `--bp-line` (1px) and `--bp-line-bold` (2px), was `--bp-stroke` / `--bp-stroke-2`. Durations are a scale, `--bp-dur-1/2/3` = 90/180/320ms (color change, a move, a panel sliding in), was `--bp-speed-fast` / `--bp-speed`; the drawer and toast slide use `--bp-dur-3`. Control heights derive from the grid: `--bp-control` = 2 squares − 4px (48), `--bp-control-sm` = 1.5 squares − 3px (36).
 - Naming freeze. Size modifiers are `--sm` `--md` `--lg` `--xl` everywhere, and short names are spelled out. Renames, old → new:
   `bp-text-s` → `bp-text--sm` · `bp-label-s` → `bp-label--sm` · `bp-display--l/m/s` → `bp-display--lg/md/sm` ·

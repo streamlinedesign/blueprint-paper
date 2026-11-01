@@ -3,7 +3,8 @@
 //   - no console errors
 //   - no serious or critical axe-core accessibility violations
 // Run: npm test   (needs Chromium: npx playwright install chromium)
-import { chromium } from 'playwright';
+// BP_BROWSERS=chromium,webkit,firefox runs all three (CI does); BP_CHROME points at a Chromium binary.
+import { chromium, webkit, firefox } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, dirname } from 'node:path';
@@ -11,14 +12,17 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
-const pages = ['docs/index.html', 'docs/demo.html', 'docs/lab.html'];
+const pages = ['docs/index.html', 'docs/demo.html'];
 const widths = [1100, 390];
 const themes = ['blueprint', 'whiteprint'];
 let failures = 0;
 
-const browser = await chromium.launch(process.env.BP_CHROME ? { executablePath: process.env.BP_CHROME } : {});
+const engines = { chromium, webkit, firefox };
+const names = (process.env.BP_BROWSERS || 'chromium').split(',').map((s) => s.trim()).filter((n) => engines[n]);
+for (const name of names) {
+const browser = await engines[name].launch(name === 'chromium' && process.env.BP_CHROME ? { executablePath: process.env.BP_CHROME } : {});
 for (const page of pages) for (const width of widths) for (const theme of themes) {
-  const label = `${page} @${width} ${theme}`;
+  const label = `${name} ${page} @${width} ${theme}`;
   const p = await browser.newPage({ viewport: { width, height: 900 } });
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
@@ -46,5 +50,6 @@ for (const page of pages) for (const width of widths) for (const theme of themes
   await p.close();
 }
 await browser.close();
+}
 if (failures) { console.log(`\n${failures} failure(s)`); process.exit(1); }
 console.log('\nall checks passed');
