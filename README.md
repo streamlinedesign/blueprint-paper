@@ -1,5 +1,7 @@
 # Blueprint Paper
 
+Blueprint Paper has moved into the Streamline design system (streamlinedesign/design-system), which carries every component here re-cut on the system's tokens. This repo stays for the v1 docs and the pinned CDN links; new work goes there.
+
 A blueprint-themed, CSS-first UI kit. Navy paper, pale ink, one monospace face, and controls whose state you can read from the line work: hollow is off, filled is on. No JavaScript required for any component. Version 1.0: names are frozen.
 
 Docs and live examples: https://streamlinedesign.github.io/blueprint-paper/
@@ -59,11 +61,13 @@ Line work: `.bp-dashed` makes a subtree dashed, `.bp-corners` draws only the cor
 
 ## Develop
 
+`make help` lists the targets (`make dev`, `make test`, `make build`, `make lint`). They wrap the npm scripts below.
+
 ```sh
 npm install
 npm run build     # src/ -> dist/ and docs/blueprint-paper.css
 npm run lint      # class naming and CSS hygiene (stylelint)
-npm run dev       # serve docs/ on http://localhost:4321
+npm run dev       # serve docs/ on http://localhost:4139 (or make dev)
 npm test          # overflow, console and accessibility checks (needs: npx playwright install chromium)
 ```
 

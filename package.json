@@ -41,7 +41,7 @@
     "build": "node scripts/build.mjs",
     "lint": "stylelint \"src/**/*.css\" \"docs/docs.css\"",
     "check": "npm run build && git diff --quiet -- dist docs/blueprint-paper.css docs/blueprint-paper.js || (echo 'dist is out of date: run npm run build and commit' && exit 1)",
-    "dev": "npx -y serve docs -l 4321",
+    "dev": "npx -y serve docs -l 4139",
     "test": "node tests/check.mjs",
     "prepublishOnly": "npm run build && npm run lint"
   },

@@ -2,6 +2,11 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Until 1.0, minor versions may rename things.
 
+## [Unreleased]
+
+### Changed
+- Retired: the README points to streamlinedesign/design-system, which has absorbed every component. House conventions added (Makefile, CLAUDE.md, TODO.md, VERSION, .env.example); the docs dev server moves from port 4321 to 4139. No component changes.
+
 ## [1.0.1] - 2026-11-01
 
 ### Fixed
