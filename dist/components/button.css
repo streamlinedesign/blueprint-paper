@@ -11,17 +11,26 @@
   -webkit-tap-highlight-color: transparent;
   transition: background var(--bp-dur-1) linear, color var(--bp-dur-1) linear, transform var(--bp-dur-1) var(--bp-ease);
 }
-.bp-btn:hover { background: var(--bp-ink-20); }
+.bp-btn:hover { background-color: var(--bp-ink-20); }   /* color only: .bp-corners keeps its marks */
 .bp-btn:active { transform: scale(.97); }
 .bp-btn--solid { background: var(--bp-ink); color: var(--bp-ground); }
-.bp-btn--solid:hover { background: var(--bp-ink-78); }
+.bp-btn--solid:hover { background-color: var(--bp-ink-78); }
 .bp-btn--ghost { border-color: transparent; }
-.bp-btn--ghost:hover { border-color: var(--bp-ink-62); background: transparent; }
+.bp-btn--ghost:hover { border-color: var(--bp-ink-62); background-color: transparent; }
 .bp-btn--sm { min-height: var(--bp-control-sm); padding: 0 var(--bp-4); font-size: var(--bp-label-sm); }
 .bp-btn--lg { min-height: 56px; padding: 0 var(--bp-6); }
 .bp-btn--block { display: flex; width: 100%; }
 .bp-btn--icon { padding: 0; width: var(--bp-control); }
 .bp-btn--icon.bp-btn--sm { width: var(--bp-control-sm); }
+/* close: <button class="bp-btn bp-btn--icon bp-btn--close" aria-label="Close">×</button>
+   The × is drawn, two 1px strokes 12px long, so it reads as an X at every size; the glyph is only a fallback. */
+.bp-btn--close { font-size: 0; }
+.bp-btn--close::before {
+  content: ""; width: 12px; height: 12px;
+  background:
+    linear-gradient(45deg, transparent calc(50% - .5px), currentcolor calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(-45deg, transparent calc(50% - .5px), currentcolor calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+}
 .bp-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.25; flex: none; }
 .bp-btn:disabled, .bp-btn[aria-disabled="true"] { opacity: .4; cursor: default; transform: none; }
 .bp-btn:disabled:hover { background: transparent; }

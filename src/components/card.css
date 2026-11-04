@@ -16,7 +16,7 @@
 .bp-card--heavy { border-width: var(--bp-line-bold); }
 /* a card that is a link or a button inverts on hover; .bp-card--hover for a card you make interactive yourself */
 a.bp-card, button.bp-card, .bp-card--hover { cursor: pointer; text-decoration: none; transition: background var(--bp-dur-1) linear, color var(--bp-dur-1) linear; }
-a.bp-card:hover, button.bp-card:hover, .bp-card--hover:hover { background: var(--bp-ground); color: var(--bp-ink); text-decoration: none; }   /* ink and paper swap in tokens.css */
+a.bp-card:hover, button.bp-card:hover, .bp-card--hover:hover { background-color: var(--bp-ground); color: var(--bp-ink); text-decoration: none; }   /* ink and paper swap in tokens.css */
 
 /* rows: a list where each item shares edges with the next */
 .bp-list { display: flex; flex-direction: column; }

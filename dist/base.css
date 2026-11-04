@@ -62,7 +62,7 @@
 .bp-sheet a { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: var(--bp-line); }
 .bp-sheet a:hover { text-decoration-thickness: var(--bp-line-bold); }
 .bp-sheet code, .bp-sheet kbd {
-  font-family: var(--bp-font); font-size: .92em; padding: 0 .35em;
+  font-family: var(--bp-font); font-size: .92em; padding: 0 .35em; white-space: nowrap;   /* a bordered box never splits across lines */
   border: var(--bp-line) var(--bp-line-style) var(--bp-ink-62);
 }
 .bp-sheet pre {                      /* give long ones tabindex="0" so keyboards can scroll them */

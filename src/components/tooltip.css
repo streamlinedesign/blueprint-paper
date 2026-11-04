@@ -13,11 +13,15 @@
   background: var(--bp-ground); color: var(--bp-ink);
   font: 400 var(--bp-label-sm)/1.3 var(--bp-font); letter-spacing: var(--bp-track); text-transform: uppercase; white-space: nowrap;
   opacity: 0; pointer-events: none;
-  transition: opacity var(--bp-dur-1) linear, transform var(--bp-dur-1) var(--bp-ease);
+  display: none;                                        /* off the layout while hidden: a tooltip near an edge never widens the page */
+  transition: opacity var(--bp-dur-1) linear, transform var(--bp-dur-1) var(--bp-ease), display var(--bp-dur-1) allow-discrete;
   transition-delay: 0s;
 }
-.bp-tooltip:hover::after, .bp-tooltip:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: 300ms; }
+.bp-tooltip:hover::after, .bp-tooltip:focus-visible::after { display: block; opacity: 1; transform: translate(-50%, 0); transition-delay: 300ms; }
 .bp-tooltip:focus-visible::after { transition-delay: 0s; }
+@starting-style {
+  .bp-tooltip:hover::after, .bp-tooltip:focus-visible::after { opacity: 0; }
+}
 .bp-tooltip--below::after { bottom: auto; top: calc(100% + 8px); transform: translate(-50%, -4px); }
 .bp-tooltip--below:hover::after, .bp-tooltip--below:focus-visible::after { transform: translate(-50%, 0); }
 .bp-tooltip--left::after { left: auto; right: calc(100% + 8px); bottom: auto; top: 50%; transform: translate(4px, -50%); }

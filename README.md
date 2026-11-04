@@ -55,7 +55,7 @@ The toast stack is inspired by the shadcn/ui toast ([Sonner](https://sonner.emil
 
 Blueprint (navy paper) is the default. For whiteprint (pale paper, navy ink), put `data-theme="whiteprint"` on `<html>`, or `bp-whiteprint` on any `.bp-sheet`. Your own theme sets two colors, `--bp-paper` and `--bp-pen`; everything else derives from them.
 
-Line work: `.bp-dashed` makes a subtree dashed, `.bp-corners` draws only the corners of an element's outline, `.bp-invert` swaps ink and paper.
+Line work: `.bp-dashed` makes a subtree dashed, `.bp-corners` draws only the corners of an element's outline (and grows them into a full outline when a link or button is hovered), `.bp-invert` swaps ink and paper.
 
 ## Develop
 

@@ -1,4 +1,4 @@
-/*! Blueprint Paper v1.0.1 · https://streamlinedesign.github.io/blueprint-paper/ · MIT */
+/*! Blueprint Paper v1.1.0 · https://streamlinedesign.github.io/blueprint-paper/ · MIT */
 @layer bp.tokens, bp.base, bp.components, bp.themes;
 @layer bp.tokens {
 /* Blueprint Paper · tokens
@@ -125,7 +125,7 @@
 .bp-sheet a { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: var(--bp-line); }
 .bp-sheet a:hover { text-decoration-thickness: var(--bp-line-bold); }
 .bp-sheet code, .bp-sheet kbd {
-  font-family: var(--bp-font); font-size: .92em; padding: 0 .35em;
+  font-family: var(--bp-font); font-size: .92em; padding: 0 .35em; white-space: nowrap;   /* a bordered box never splits across lines */
   border: var(--bp-line) var(--bp-line-style) var(--bp-ink-62);
 }
 .bp-sheet pre {                      /* give long ones tabindex="0" so keyboards can scroll them */
@@ -267,17 +267,26 @@
   -webkit-tap-highlight-color: transparent;
   transition: background var(--bp-dur-1) linear, color var(--bp-dur-1) linear, transform var(--bp-dur-1) var(--bp-ease);
 }
-.bp-btn:hover { background: var(--bp-ink-20); }
+.bp-btn:hover { background-color: var(--bp-ink-20); }   /* color only: .bp-corners keeps its marks */
 .bp-btn:active { transform: scale(.97); }
 .bp-btn--solid { background: var(--bp-ink); color: var(--bp-ground); }
-.bp-btn--solid:hover { background: var(--bp-ink-78); }
+.bp-btn--solid:hover { background-color: var(--bp-ink-78); }
 .bp-btn--ghost { border-color: transparent; }
-.bp-btn--ghost:hover { border-color: var(--bp-ink-62); background: transparent; }
+.bp-btn--ghost:hover { border-color: var(--bp-ink-62); background-color: transparent; }
 .bp-btn--sm { min-height: var(--bp-control-sm); padding: 0 var(--bp-4); font-size: var(--bp-label-sm); }
 .bp-btn--lg { min-height: 56px; padding: 0 var(--bp-6); }
 .bp-btn--block { display: flex; width: 100%; }
 .bp-btn--icon { padding: 0; width: var(--bp-control); }
 .bp-btn--icon.bp-btn--sm { width: var(--bp-control-sm); }
+/* close: <button class="bp-btn bp-btn--icon bp-btn--close" aria-label="Close">×</button>
+   The × is drawn, two 1px strokes 12px long, so it reads as an X at every size; the glyph is only a fallback. */
+.bp-btn--close { font-size: 0; }
+.bp-btn--close::before {
+  content: ""; width: 12px; height: 12px;
+  background:
+    linear-gradient(45deg, transparent calc(50% - .5px), currentcolor calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(-45deg, transparent calc(50% - .5px), currentcolor calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+}
 .bp-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.25; flex: none; }
 .bp-btn:disabled, .bp-btn[aria-disabled="true"] { opacity: .4; cursor: default; transform: none; }
 .bp-btn:disabled:hover { background: transparent; }
@@ -391,7 +400,7 @@
 .bp-card--heavy { border-width: var(--bp-line-bold); }
 /* a card that is a link or a button inverts on hover; .bp-card--hover for a card you make interactive yourself */
 a.bp-card, button.bp-card, .bp-card--hover { cursor: pointer; text-decoration: none; transition: background var(--bp-dur-1) linear, color var(--bp-dur-1) linear; }
-a.bp-card:hover, button.bp-card:hover, .bp-card--hover:hover { background: var(--bp-ground); color: var(--bp-ink); text-decoration: none; }   /* ink and paper swap in tokens.css */
+a.bp-card:hover, button.bp-card:hover, .bp-card--hover:hover { background-color: var(--bp-ground); color: var(--bp-ink); text-decoration: none; }   /* ink and paper swap in tokens.css */
 
 /* rows: a list where each item shares edges with the next */
 .bp-list { display: flex; flex-direction: column; }
@@ -411,10 +420,12 @@ a.bp-card:hover, button.bp-card:hover, .bp-card--hover:hover { background: var(-
 @layer bp.components {
 /* Blueprint Paper · table, styled as a drawing's parts list
    <div class="bp-table-wrap" tabindex="0"><table class="bp-table">…</table></div>
-   The tabindex lets keyboard users scroll a wide table. */
+   The tabindex lets keyboard users scroll a wide table. Cells never wrap: a narrow screen scrolls
+   the parts list sideways instead of folding it. .bp-table--wrap for prose-heavy tables. */
 .bp-table-wrap { overflow-x: auto; max-width: 100%; }
 .bp-table { width: 100%; border-collapse: collapse; font-size: var(--bp-text-sm); font-variant-numeric: tabular-nums; }
-.bp-table th, .bp-table td { padding: var(--bp-3) var(--bp-4); text-align: left; vertical-align: middle; border: var(--bp-line) var(--bp-line-style) var(--bp-ink-62); }
+.bp-table th, .bp-table td { padding: var(--bp-3) var(--bp-4); text-align: left; vertical-align: middle; white-space: nowrap; border: var(--bp-line) var(--bp-line-style) var(--bp-ink-62); }
+.bp-table--wrap th, .bp-table--wrap td { white-space: normal; }   /* long prose cells: let them wrap instead of scroll */
 .bp-table th { font-size: var(--bp-label-sm); font-weight: 500; letter-spacing: var(--bp-track); text-transform: uppercase; color: var(--bp-ink-78); border-bottom-color: var(--bp-ink); }
 .bp-table .bp-num { text-align: right; }        /* numbers right-aligned, tabular (bp-num is in base.css) */
 .bp-table tbody tr:hover { background: var(--bp-ink-09); }
@@ -555,11 +566,15 @@ a.bp-card:hover, button.bp-card:hover, .bp-card--hover:hover { background: var(-
   background: var(--bp-ground); color: var(--bp-ink);
   font: 400 var(--bp-label-sm)/1.3 var(--bp-font); letter-spacing: var(--bp-track); text-transform: uppercase; white-space: nowrap;
   opacity: 0; pointer-events: none;
-  transition: opacity var(--bp-dur-1) linear, transform var(--bp-dur-1) var(--bp-ease);
+  display: none;                                        /* off the layout while hidden: a tooltip near an edge never widens the page */
+  transition: opacity var(--bp-dur-1) linear, transform var(--bp-dur-1) var(--bp-ease), display var(--bp-dur-1) allow-discrete;
   transition-delay: 0s;
 }
-.bp-tooltip:hover::after, .bp-tooltip:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: 300ms; }
+.bp-tooltip:hover::after, .bp-tooltip:focus-visible::after { display: block; opacity: 1; transform: translate(-50%, 0); transition-delay: 300ms; }
 .bp-tooltip:focus-visible::after { transition-delay: 0s; }
+@starting-style {
+  .bp-tooltip:hover::after, .bp-tooltip:focus-visible::after { opacity: 0; }
+}
 .bp-tooltip--below::after { bottom: auto; top: calc(100% + 8px); transform: translate(-50%, -4px); }
 .bp-tooltip--below:hover::after, .bp-tooltip--below:focus-visible::after { transform: translate(-50%, 0); }
 .bp-tooltip--left::after { left: auto; right: calc(100% + 8px); bottom: auto; top: 50%; transform: translate(4px, -50%); }
@@ -656,7 +671,7 @@ a.bp-card:hover, button.bp-card:hover, .bp-card--hover:hover { background: var(-
 /* Blueprint Paper · drawer, on native <dialog>
    <dialog class="bp-drawer" id="dr">
      <form method="dialog" class="bp-drawer__frame">
-       <header class="bp-drawer__title"><div><span class="bp-label--sm bp-dim">Sheet 3</span><h3>Pump A</h3></div><button class="bp-btn bp-btn--sm bp-btn--icon bp-btn--ghost" value="close" aria-label="Close">×</button></header>
+       <header class="bp-drawer__title"><div><span class="bp-label--sm bp-dim">Sheet 3</span><h3>Pump A</h3></div><button class="bp-btn bp-btn--sm bp-btn--icon bp-btn--ghost bp-btn--close" value="close" aria-label="Close">×</button></header>
        <div class="bp-drawer__body">…</div>
        <footer class="bp-drawer__footer">…</footer>
      </form>
@@ -978,9 +993,11 @@ a.bp-card:hover, button.bp-card:hover, .bp-card--hover:hover { background: var(-
    .bp-corners on any bordered element draws only the corners of its outline: four registration marks,
    the rest of the edge open. Works like .bp-dashed but on the element itself (inner rules stay).
    <section class="bp-card bp-corners">…</section>   <button class="bp-btn bp-corners">…</button>
-   --bp-corner sets the mark length (10px). --bp-corners-bold doubles the line. */
+   --bp-corner sets the mark length (10px). --bp-corners--bold doubles the line.
+   Links and buttons grow the marks into a full outline on hover; .bp-corners--hover does it elsewhere. */
 .bp-corners {
   --_w: var(--bp-line);
+  --_len: var(--bp-corner);
   border-color: transparent;
   background-image:
     linear-gradient(var(--bp-ink), var(--bp-ink)), linear-gradient(var(--bp-ink), var(--bp-ink)),
@@ -988,18 +1005,20 @@ a.bp-card:hover, button.bp-card:hover, .bp-card--hover:hover { background: var(-
     linear-gradient(var(--bp-ink), var(--bp-ink)), linear-gradient(var(--bp-ink), var(--bp-ink)),
     linear-gradient(var(--bp-ink), var(--bp-ink)), linear-gradient(var(--bp-ink), var(--bp-ink));
   background-size:
-    var(--bp-corner) var(--_w), var(--_w) var(--bp-corner),
-    var(--bp-corner) var(--_w), var(--_w) var(--bp-corner),
-    var(--bp-corner) var(--_w), var(--_w) var(--bp-corner),
-    var(--bp-corner) var(--_w), var(--_w) var(--bp-corner);
+    var(--_len) var(--_w), var(--_w) var(--_len),
+    var(--_len) var(--_w), var(--_w) var(--_len),
+    var(--_len) var(--_w), var(--_w) var(--_len),
+    var(--_len) var(--_w), var(--_w) var(--_len);
+  transition: background-size var(--bp-dur-2) var(--bp-ease);
   background-position: top left, top left, top right, top right, bottom left, bottom left, bottom right, bottom right;
   background-repeat: no-repeat;
   background-origin: border-box;
   background-clip: border-box;
 }
 .bp-corners--bold { --_w: var(--bp-line-bold); }
-/* the ink wash on hover must not cover the marks: give it a lower layer */
-.bp-btn.bp-corners:hover { background-color: var(--bp-ink-20); }
+/* interactive: the four marks grow along the edges until they meet, a solid outline */
+a.bp-corners:hover, button.bp-corners:hover, .bp-corners:focus-visible, .bp-corners--hover:hover { --_len: 100%; }
+.bp-btn.bp-corners:hover { background-color: transparent; }
 }
 @layer bp.themes {
 /* Blueprint Paper · whiteprint theme

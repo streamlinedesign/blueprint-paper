@@ -16,7 +16,7 @@
 <a class="skip" href="#content">Skip to content</a>
 
 <header class="top">
-  <a class="brand" href="./"><span class="bp-label">Blueprint Paper</span><span class="bp-label--sm bp-dim">v1.0.1</span></a>
+  <a class="brand" href="./"><span class="bp-label">Blueprint Paper</span><span class="bp-label--sm bp-dim">v1.1.0</span></a>
   <form class="search" role="search" onsubmit="return false">
     <label class="bp-label--sm bp-dim" for="q">Search</label>
     <input class="bp-input bp-input--sm" id="q" type="search" placeholder="Search components, classes, tokens… ( / )" autocomplete="off">
@@ -68,7 +68,6 @@
   <main class="content" id="content">
 
     <section class="doc hero" data-keywords="intro about blueprint paper css framework ui kit">
-      <span class="bp-label--sm bp-dim">CSS-first UI kit · sheet 1</span>
       <h1 class="bp-display bp-display--xl">Interfaces drawn like technical drawings.</h1>
       <p class="bp-prose bp-dim">Blueprint Paper is a small stylesheet. Navy paper, pale ink, one monospace face, and controls whose state you can read from the line work: hollow is off, filled is on. No JavaScript required for any component.</p>
       <div class="bp-row bp-wrap">
@@ -553,7 +552,8 @@ a.bp-card, button.bp-card, .bp-card--hover          a card that is a link invert
 &lt;/details&gt;
 
 &lt;details class="bp-menu bp-menu--right"&gt;…&lt;div class="bp-menu__panel"&gt;any content&lt;/div&gt;&lt;/details&gt;   --up opens upward</code></pre>
-      <p class="bp-prose bp-dim">The one thing <code>&lt;details&gt;</code> doesn't do is close when you click elsewhere. If you want that, this is the whole script: <code>addEventListener('click', e =&gt; document.querySelectorAll('.bp-menu[open]').forEach(m =&gt; m.contains(e.target) || m.removeAttribute('open')))</code>. The docs page runs it.</p>
+      <p class="bp-prose bp-dim">The one thing <code>&lt;details&gt;</code> doesn't do is close when you click elsewhere. If you want that, this is the whole script, and the docs page runs it:</p>
+      <pre data-code><code>addEventListener('click', e =&gt; document.querySelectorAll('.bp-menu[open]').forEach(m =&gt; m.contains(e.target) || m.removeAttribute('open')))</code></pre>
     </section>
 
     <section class="doc" id="drawer" data-keywords="drawer sheet panel side slide dialog offcanvas">
@@ -566,7 +566,7 @@ a.bp-card, button.bp-card, .bp-card--hover          a card that is a link invert
         </div>
         <dialog class="bp-drawer" id="drw" aria-labelledby="drw-title">
           <form method="dialog" class="bp-drawer__frame">
-            <header class="bp-drawer__title"><div><span class="bp-label--sm bp-dim">Sheet 3</span><h3 id="drw-title">Pump A</h3></div><button class="bp-btn bp-btn--sm bp-btn--icon bp-btn--ghost" value="close" aria-label="Close">×</button></header>
+            <header class="bp-drawer__title"><div><span class="bp-label--sm bp-dim">Sheet 3</span><h3 id="drw-title">Pump A</h3></div><button class="bp-btn bp-btn--sm bp-btn--icon bp-btn--ghost bp-btn--close" value="close" aria-label="Close">×</button></header>
             <div class="bp-drawer__body">
               <div class="bp-list bp-list--light">
                 <div class="bp-list__row"><div class="bp-grow"><span class="bp-label">Running</span><span class="bp-text--sm bp-dim">Since 06:40</span></div><label class="bp-switch"><input type="checkbox" role="switch" aria-label="Running" checked><span class="bp-switch__track"></span></label></div>
@@ -582,7 +582,7 @@ a.bp-card, button.bp-card, .bp-card--hover          a card that is a link invert
         </dialog>
         <dialog class="bp-drawer bp-drawer--bottom" id="drw-b" aria-labelledby="drw-b-title">
           <form method="dialog" class="bp-drawer__frame">
-            <header class="bp-drawer__title"><div><span class="bp-label--sm bp-dim">Filter</span><h3 id="drw-b-title">Event log</h3></div><button class="bp-btn bp-btn--sm bp-btn--icon bp-btn--ghost" value="close" aria-label="Close">×</button></header>
+            <header class="bp-drawer__title"><div><span class="bp-label--sm bp-dim">Filter</span><h3 id="drw-b-title">Event log</h3></div><button class="bp-btn bp-btn--sm bp-btn--icon bp-btn--ghost bp-btn--close" value="close" aria-label="Close">×</button></header>
             <div class="bp-drawer__body">
               <div class="bp-choice-group bp-choice-group--row">
                 <label class="bp-choice"><input type="checkbox" class="bp-checkbox" checked> Pump A</label>
@@ -597,7 +597,7 @@ a.bp-card, button.bp-card, .bp-card--hover          a card that is a link invert
       <pre data-code><code>&lt;button class="bp-btn" onclick="document.getElementById('d').showModal()"&gt;Open&lt;/button&gt;
 &lt;dialog class="bp-drawer" id="d"&gt;                        --left  --bottom
   &lt;form method="dialog" class="bp-drawer__frame"&gt;
-    &lt;header class="bp-drawer__title"&gt;&lt;div&gt;…&lt;/div&gt;&lt;button class="bp-btn bp-btn--sm bp-btn--icon bp-btn--ghost" aria-label="Close"&gt;×&lt;/button&gt;&lt;/header&gt;
+    &lt;header class="bp-drawer__title"&gt;&lt;div&gt;…&lt;/div&gt;&lt;button class="bp-btn bp-btn--sm bp-btn--icon bp-btn--ghost bp-btn--close" aria-label="Close"&gt;×&lt;/button&gt;&lt;/header&gt;
     &lt;div class="bp-drawer__body"&gt;…&lt;/div&gt;
     &lt;footer class="bp-drawer__footer"&gt;…&lt;/footer&gt;
   &lt;/form&gt;
@@ -809,7 +809,7 @@ standalone:
       <ul class="notes bp-prose">
         <li><code>data-measure</code> dimension lines that follow the element's size.</li>
         <li>Menus close when you click elsewhere.</li>
-        <li><code>bp.toast('Saved', 'Rev B2 issued.', { solid: true, duration: 4000 })</code></li>
+        <li><code>bp.toast(title, body, { solid, duration })</code></li>
         <li><code>bp.theme('whiteprint')</code> sets and remembers the theme; <code>bp.theme()</code> reads it.</li>
         <li><code>bp.format(240, 'mm')</code> → <code>63.5 mm</code>, and <code>bp.measure(el)</code> to measure an element you add later.</li>
         <li><code>&lt;pre data-code&gt;</code> blocks get line numbers and a Copy button; <code>bp.code(pre)</code> for one you add later.</li>
