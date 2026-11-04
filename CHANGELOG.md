@@ -5,7 +5,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 ## [1.1.0] - 2026-11-04
 
 ### Added
-- `.bp-btn--close`: a close button whose X is drawn (two 1px strokes), so it reads as an X at every size instead of a small glyph.
+- `.bp-btn--close`: a close button whose X is drawn (two 1px strokes, centered to the pixel), so it reads as an X at every size instead of a small glyph.
 - `.bp-corners` on links and buttons grows the four marks into a solid outline on hover and focus (`.bp-corners--hover` does it on anything else).
 - `.bp-table--wrap` for prose-heavy tables that should fold instead of scroll.
 
@@ -13,7 +13,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - Table cells never wrap: on a phone the parts list scrolls sideways inside `.bp-table-wrap` instead of folding into tall rows.
 - Inline `code` never breaks across lines, so its border stays one box.
 - Button and card hover rules set only `background-color`, so a background-image (corner marks) survives hover.
-- Docs: the sidebar sits on a solid plate with 13px medium text and a current-item rule; the hero eyebrow is gone; examples no longer clip tooltips and menus.
+- Docs: a table-of-contents column pinned to the left edge (title, version, search, theme and links, sections) with the content filling the rest of a Full HD screen; the hero eyebrow is gone; examples no longer clip tooltips and menus.
 
 ### Fixed
 - Hidden tooltips leave the layout (`display: none` with a discrete transition), so a tooltip near the viewport edge no longer widens the page.

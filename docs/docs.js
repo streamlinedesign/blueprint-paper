@@ -3,7 +3,7 @@
   var q = document.getElementById('q');
   var count = document.getElementById('q-count');
   var docs = Array.prototype.slice.call(document.querySelectorAll('.doc'));
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.side a'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
   var index = docs.map(function (el) {
     return { el: el, text: (el.textContent + ' ' + (el.getAttribute('data-keywords') || '')).toLowerCase() };
   });
@@ -40,7 +40,7 @@
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         navLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
-        var a = document.querySelector('.side a[href="#' + en.target.id + '"]');
+        var a = document.querySelector('.toc a[href="#' + en.target.id + '"]');
         if (a) a.setAttribute('aria-current', 'true');
       });
     }, { rootMargin: '-40% 0px -55% 0px' });

@@ -24,7 +24,7 @@
 .bp-btn--icon.bp-btn--sm { width: var(--bp-control-sm); }
 /* close: <button class="bp-btn bp-btn--icon bp-btn--close" aria-label="Close">×</button>
    The × is drawn, two 1px strokes 12px long, so it reads as an X at every size; the glyph is only a fallback. */
-.bp-btn--close { font-size: 0; }
+.bp-btn--close { font-size: 0; gap: 0; letter-spacing: 0; }   /* the hidden glyph must not push the X off center */
 .bp-btn--close::before {
   content: ""; width: 12px; height: 12px;
   background:
