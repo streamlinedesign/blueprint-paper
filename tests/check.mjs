@@ -29,7 +29,7 @@ for (const page of pages) for (const width of widths) for (const theme of themes
   p.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await p.goto(pathToFileURL(join(root, page)).href);
   if (theme === 'whiteprint') await p.evaluate(() => document.documentElement.setAttribute('data-theme', 'whiteprint'));
-  await p.waitForTimeout(200);
+  await p.waitForTimeout(600);   // let colour transitions finish after the theme switch
 
   const scrollW = await p.evaluate(() => document.documentElement.scrollWidth);
   if (scrollW > width) { failures++; console.log(`FAIL ${label}: page scrolls horizontally (${scrollW}px > ${width}px)`); }
