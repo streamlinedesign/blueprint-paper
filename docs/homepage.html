@@ -163,6 +163,7 @@
     <nav class="head__links bp-label--sm" aria-label="Page sections">
       <a href="#features">Features</a>
       <a href="#components">Components</a>
+      <a href="#playground">Playground</a>
       <a href="#themes">Themes</a>
       <a href="#start">Install</a>
       <a href="#faq">FAQ</a>
@@ -173,6 +174,7 @@
         <div class="bp-menu__list" role="menu">
           <a class="bp-menu__item" role="menuitem" href="#features">Features</a>
           <a class="bp-menu__item" role="menuitem" href="#components">Components</a>
+          <a class="bp-menu__item" role="menuitem" href="#playground">Playground</a>
           <a class="bp-menu__item" role="menuitem" href="#themes">Themes</a>
           <a class="bp-menu__item" role="menuitem" href="#start">Install</a>
           <a class="bp-menu__item" role="menuitem" href="#faq">FAQ</a>
@@ -464,11 +466,46 @@
     </div>
   </section>
 
+  <!-- playground -->
+  <section class="sec" id="playground" aria-labelledby="playground-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="playground-title"><span class="sec__num">03</span>Make the sheet yours.</h2>
+        <div class="sec__meta"><span class="sec__name">Playground</span>
+          <p class="sec__sub">Pick a preset or choose your own paper and ink. Two colors drive every component, and the whole page redraws.</p></div>
+      </div>
+      <div class="bp-card">
+        <div class="bp-card__body">
+          <div class="bp-stack" style="gap:8px">
+            <span class="bp-label--sm bp-dim">Presets</span>
+            <div class="demo-row" role="group" aria-label="Theme presets">
+              <button class="bp-btn" type="button" data-preset="synthwave" aria-pressed="false">Synthwave</button>
+              <button class="bp-btn" type="button" data-preset="steampunk" aria-pressed="false">Steampunk</button>
+              <button class="bp-btn" type="button" data-preset="streamlined" aria-pressed="false">Streamlined</button>
+            </div>
+          </div>
+          <hr class="bp-rule bp-rule--light">
+          <div class="theme-lab" style="justify-content:flex-start">
+        <div class="bp-field">
+              <label class="bp-field__label" for="pick-paper">Paper</label>
+              <div class="bp-input-group"><input class="bp-input" type="color" id="pick-paper" value="#0b2f6e"><span class="bp-input-group__addon bp-num" id="hex-paper">#0B2F6E</span></div>
+            </div>
+            <div class="bp-field">
+              <label class="bp-field__label" for="pick-ink">Ink</label>
+              <div class="bp-input-group"><input class="bp-input" type="color" id="pick-ink" value="#f2f6ff"><span class="bp-input-group__addon bp-num" id="hex-ink">#F2F6FF</span></div>
+            </div>
+            <button class="bp-btn" type="button" id="pick-reset">Reset colors</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- themes -->
   <section class="sec" id="themes" aria-labelledby="themes-title">
     <div class="wrap">
       <div class="sec__head">
-        <h2 id="themes-title"><span class="sec__num">03</span>Navy paper by day, pale paper by lamplight.</h2>
+        <h2 id="themes-title"><span class="sec__num">04</span>Navy paper by day, pale paper by lamplight.</h2>
         <div class="sec__meta"><span class="sec__name">Themes</span>
           <p class="sec__sub">A theme only changes two colors. Every component follows, and <code>.bp-invert</code> swaps them for any one section. Flip the switch in the header and watch the whole page redraw.</p></div>
       </div>
@@ -502,7 +539,7 @@ bp.theme('blueprint');            back to navy paper</code></pre>
   <section class="sec" id="start" aria-labelledby="start-title">
     <div class="wrap">
       <div class="sec__head">
-        <h2 id="start-title"><span class="sec__num">04</span>Two lines to your first sheet.</h2>
+        <h2 id="start-title"><span class="sec__num">05</span>Two lines to your first sheet.</h2>
         <div class="sec__meta"><span class="sec__name">Install</span></div>
       </div>
       <div class="grid-2">
@@ -529,7 +566,7 @@ import 'blueprint-paper';</code></pre>
   <section class="sec" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="sec__head">
-        <h2 id="faq-title"><span class="sec__num">05</span>Notes and general information.</h2>
+        <h2 id="faq-title"><span class="sec__num">06</span>Notes and general information.</h2>
         <div class="sec__meta"><span class="sec__name">Questions</span></div>
       </div>
       <div class="faq">
@@ -570,18 +607,7 @@ import 'blueprint-paper';</code></pre>
     <div class="wrap">
       <div class="bp-invert bp-card bp-card--heavy cta">
         <h2 id="cta-title" class="bp-display bp-display--lg">Start drawing.</h2>
-        <p class="bp-text bp-prose">Pick your own paper and ink below and the whole page redraws. Then read the docs and put a first sheet on screen.</p>
-        <div class="theme-lab" role="group" aria-label="Try your own colors">
-          <div class="bp-field">
-            <label class="bp-field__label" for="pick-paper">Paper</label>
-            <div class="bp-input-group"><input class="bp-input" type="color" id="pick-paper" value="#0b2f6e"><span class="bp-input-group__addon bp-num" id="hex-paper">#0B2F6E</span></div>
-          </div>
-          <div class="bp-field">
-            <label class="bp-field__label" for="pick-ink">Ink</label>
-            <div class="bp-input-group"><input class="bp-input" type="color" id="pick-ink" value="#f2f6ff"><span class="bp-input-group__addon bp-num" id="hex-ink">#F2F6FF</span></div>
-          </div>
-          <button class="bp-btn" type="button" id="pick-reset">Reset colors</button>
-        </div>
+        <p class="bp-text bp-prose">Read the docs, try the demo, or copy the install line and put a first sheet on screen in a minute.</p>
         <div class="hero__actions">
           <a class="bp-btn bp-btn--solid bp-btn--lg" href="./">Documentation</a>
           <a class="bp-btn bp-btn--lg" href="https://github.com/streamlinedesign/blueprint-paper">View on GitHub</a>
@@ -602,7 +628,7 @@ import 'blueprint-paper';</code></pre>
       <nav aria-label="Explore"><span class="bp-label--sm bp-dim">Explore</span><a href="./">Components</a><a href="./demo.html">Demo</a><a href="#faq">FAQ</a></nav>
       <nav aria-label="Project"><span class="bp-label--sm bp-dim">Project</span><a href="https://github.com/streamlinedesign/blueprint-paper">GitHub</a><a href="https://www.npmjs.com/package/blueprint-paper">npm</a><a href="https://github.com/streamlinedesign/blueprint-paper/blob/main/CHANGELOG.md">Changelog</a></nav>
     </div>
-    <div class="foot__base"><span class="bp-label--sm bp-dim">Blueprint Paper v1.1.0</span><span class="bp-label--sm bp-dim">MIT licensed</span></div>
+    <div class="foot__base"><span class="bp-label--sm bp-dim">Crafted by Streamline &nbsp;·&nbsp; Blueprint Paper v1.1.0</span><span class="bp-label--sm bp-dim">MIT licensed</span></div>
   </div>
 </footer>
 
@@ -622,9 +648,13 @@ import 'blueprint-paper';</code></pre>
     pp.value = hex(cs.getPropertyValue('--bp-paper')); pi.value = hex(cs.getPropertyValue('--bp-pen'));
     document.getElementById('hex-paper').textContent = pp.value.toUpperCase(); document.getElementById('hex-ink').textContent = pi.value.toUpperCase();
   }
-  function reset() { root.style.removeProperty('--bp-paper'); root.style.removeProperty('--bp-pen'); sync(); }
-  pp.addEventListener('input', function () { root.style.setProperty('--bp-paper', pp.value); sync(); });
-  pi.addEventListener('input', function () { root.style.setProperty('--bp-pen', pi.value); sync(); });
+  var PRESETS = { synthwave: ['#1a0b2e', '#ff71ce'], steampunk: ['#2e1c12', '#e0b25c'], streamlined: ['#0a1f1c', '#7df5d2'] };
+  var presetBtns = document.querySelectorAll('[data-preset]');
+  function mark(name) { presetBtns.forEach(function (b) { var on = b.getAttribute('data-preset') === name; b.setAttribute('aria-pressed', on); b.classList.toggle('bp-btn--solid', on); }); }
+  presetBtns.forEach(function (b) { b.addEventListener('click', function () { var c = PRESETS[b.getAttribute('data-preset')]; root.style.setProperty('--bp-paper', c[0]); root.style.setProperty('--bp-pen', c[1]); sync(); mark(b.getAttribute('data-preset')); }); });
+  function reset() { mark(null); root.style.removeProperty('--bp-paper'); root.style.removeProperty('--bp-pen'); sync(); }
+  pp.addEventListener('input', function () { mark(null); root.style.setProperty('--bp-paper', pp.value); sync(); });
+  pi.addEventListener('input', function () { mark(null); root.style.setProperty('--bp-pen', pi.value); sync(); });
   document.getElementById('pick-reset').addEventListener('click', reset);
   sync();
 
