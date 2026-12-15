@@ -77,6 +77,15 @@
   .hero__install { width: min(100%, 340px); text-align: left; }
   .hero__install .bp-code__copy { top: 50%; transform: translateY(-50%); }
 
+  /* theme maker: a small whiteprint sheet, always pale whatever the page theme */
+  .maker { width: min(100%, 660px); text-align: left; }
+  .maker__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--bp-4); }
+  .maker__row > .bp-field { flex: 1 1 150px; min-width: 0; }
+  .maker__color { display: flex; align-items: flex-end; gap: var(--bp-2); flex: 1 1 150px; }
+  .maker__color .bp-field { flex: 1; min-width: 0; }
+  .maker .swatch { width: var(--bp-control); height: var(--bp-control); min-height: 0; padding: var(--bp-1); flex: none; cursor: pointer; min-width: 0; border-style: solid; border-color: var(--bp-ink); }
+  .maker .bp-input[data-hex] { text-transform: uppercase; }
+
   /* the control sheet under the hero */
   .board-wrap { width: 100%; margin: calc(var(--bp-grid) * 2) auto 0; text-align: left; }
   .board__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -104,9 +113,6 @@
   .demo-row { display: flex; flex-wrap: wrap; gap: var(--bp-3); align-items: center; }
   .sample { padding: var(--bp-5); border: var(--bp-line) solid var(--bp-ink); display: flex; flex-direction: column; gap: var(--bp-4); }
   .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bp-5); align-items: start; }
-  .theme-lab { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: var(--bp-4); }
-  .theme-lab .bp-field { width: 200px; text-align: left; }
-  .theme-lab .bp-input[type="color"] { padding: var(--bp-1); cursor: pointer; min-width: 0; border-style: solid; border-color: var(--bp-ink); }
   .cta { padding: calc(var(--bp-grid) * 3) var(--bp-5); display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--bp-5); }
   .foot { padding: calc(var(--bp-grid) * 2) 0 var(--bp-5); }
   .foot__cols { display: grid; grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); gap: var(--bp-5); }
@@ -163,7 +169,6 @@
     <nav class="head__links bp-label--sm" aria-label="Page sections">
       <a href="#features">Features</a>
       <a href="#components">Components</a>
-      <a href="#playground">Playground</a>
       <a href="#themes">Themes</a>
       <a href="#start">Install</a>
       <a href="#faq">FAQ</a>
@@ -174,7 +179,6 @@
         <div class="bp-menu__list" role="menu">
           <a class="bp-menu__item" role="menuitem" href="#features">Features</a>
           <a class="bp-menu__item" role="menuitem" href="#components">Components</a>
-          <a class="bp-menu__item" role="menuitem" href="#playground">Playground</a>
           <a class="bp-menu__item" role="menuitem" href="#themes">Themes</a>
           <a class="bp-menu__item" role="menuitem" href="#start">Install</a>
           <a class="bp-menu__item" role="menuitem" href="#faq">FAQ</a>
@@ -239,6 +243,33 @@
         <a class="bp-btn bp-btn--lg bp-corners" href="./demo.html">See the demo</a>
       </div>
       <div class="hero__install"><pre data-code="copy"><code>npm install blueprint-paper</code></pre></div>
+
+      <section class="bp-card bp-sheet bp-whiteprint maker" aria-label="Theme maker">
+        <header class="bp-card__title"><div><h3>Theme maker</h3></div><div><span class="bp-label--sm bp-dim">Live</span><span class="bp-label">Try it</span></div></header>
+        <div class="bp-card__body">
+          <div class="maker__row">
+            <div class="bp-field">
+              <label class="bp-field__label" for="theme-pick">Theme</label>
+              <select class="bp-select" id="theme-pick">
+                <option value="blueprint">Blueprint</option>
+                <option value="whiteprint">Whiteprint</option>
+                <option value="streamlined">Streamlined</option>
+                <option value="synthwave">Synthwave</option>
+                <option value="steampunk">Steampunk</option>
+                <option value="custom" hidden>Custom</option>
+              </select>
+            </div>
+            <div class="maker__color">
+              <input class="bp-input swatch" type="color" id="pick-paper" aria-label="Paper color picker" value="#0b2f6e">
+              <div class="bp-field"><label class="bp-field__label" for="hex-paper">Paper</label><input class="bp-input" data-hex id="hex-paper" maxlength="7" spellcheck="false" autocomplete="off" value="#0B2F6E"></div>
+            </div>
+            <div class="maker__color">
+              <input class="bp-input swatch" type="color" id="pick-ink" aria-label="Ink color picker" value="#f2f6ff">
+              <div class="bp-field"><label class="bp-field__label" for="hex-ink">Ink</label><input class="bp-input" data-hex id="hex-ink" maxlength="7" spellcheck="false" autocomplete="off" value="#F2F6FF"></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- a live control sheet, built only from kit components -->
       <div class="board-wrap" data-measure="w">
@@ -466,46 +497,11 @@
     </div>
   </section>
 
-  <!-- playground -->
-  <section class="sec" id="playground" aria-labelledby="playground-title">
-    <div class="wrap">
-      <div class="sec__head">
-        <h2 id="playground-title"><span class="sec__num">03</span>Make the sheet yours.</h2>
-        <div class="sec__meta"><span class="sec__name">Playground</span>
-          <p class="sec__sub">Pick a preset or choose your own paper and ink. Two colors drive every component, and the whole page redraws.</p></div>
-      </div>
-      <div class="bp-card">
-        <div class="bp-card__body">
-          <div class="bp-stack" style="gap:8px">
-            <span class="bp-label--sm bp-dim">Presets</span>
-            <div class="demo-row" role="group" aria-label="Theme presets">
-              <button class="bp-btn" type="button" data-preset="synthwave" aria-pressed="false">Synthwave</button>
-              <button class="bp-btn" type="button" data-preset="steampunk" aria-pressed="false">Steampunk</button>
-              <button class="bp-btn" type="button" data-preset="streamlined" aria-pressed="false">Streamlined</button>
-            </div>
-          </div>
-          <hr class="bp-rule bp-rule--light">
-          <div class="theme-lab" style="justify-content:flex-start">
-        <div class="bp-field">
-              <label class="bp-field__label" for="pick-paper">Paper</label>
-              <div class="bp-input-group"><input class="bp-input" type="color" id="pick-paper" value="#0b2f6e"><span class="bp-input-group__addon bp-num" id="hex-paper">#0B2F6E</span></div>
-            </div>
-            <div class="bp-field">
-              <label class="bp-field__label" for="pick-ink">Ink</label>
-              <div class="bp-input-group"><input class="bp-input" type="color" id="pick-ink" value="#f2f6ff"><span class="bp-input-group__addon bp-num" id="hex-ink">#F2F6FF</span></div>
-            </div>
-            <button class="bp-btn" type="button" id="pick-reset">Reset colors</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- themes -->
   <section class="sec" id="themes" aria-labelledby="themes-title">
     <div class="wrap">
       <div class="sec__head">
-        <h2 id="themes-title"><span class="sec__num">04</span>Navy paper by day, pale paper by lamplight.</h2>
+        <h2 id="themes-title"><span class="sec__num">03</span>Navy paper by day, pale paper by lamplight.</h2>
         <div class="sec__meta"><span class="sec__name">Themes</span>
           <p class="sec__sub">A theme only changes two colors. Every component follows, and <code>.bp-invert</code> swaps them for any one section. Flip the switch in the header and watch the whole page redraw.</p></div>
       </div>
@@ -539,7 +535,7 @@ bp.theme('blueprint');            back to navy paper</code></pre>
   <section class="sec" id="start" aria-labelledby="start-title">
     <div class="wrap">
       <div class="sec__head">
-        <h2 id="start-title"><span class="sec__num">05</span>Two lines to your first sheet.</h2>
+        <h2 id="start-title"><span class="sec__num">04</span>Two lines to your first sheet.</h2>
         <div class="sec__meta"><span class="sec__name">Install</span></div>
       </div>
       <div class="grid-2">
@@ -566,7 +562,7 @@ import 'blueprint-paper';</code></pre>
   <section class="sec" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="sec__head">
-        <h2 id="faq-title"><span class="sec__num">06</span>Notes and general information.</h2>
+        <h2 id="faq-title"><span class="sec__num">05</span>Notes and general information.</h2>
         <div class="sec__meta"><span class="sec__name">Questions</span></div>
       </div>
       <div class="faq">
@@ -638,25 +634,36 @@ import 'blueprint-paper';</code></pre>
   // theme switch in the header, remembered per browser by bp.theme()
   var theme = document.getElementById('theme');
   theme.checked = bp.theme() === 'whiteprint';
-  theme.addEventListener('change', function () { bp.theme(theme.checked ? 'whiteprint' : 'blueprint'); reset(); });
+  theme.addEventListener('change', function () { choose(theme.checked ? 'whiteprint' : 'blueprint'); });
 
-  // color pickers: set the two tokens every component derives from
-  var root = document.documentElement, pp = document.getElementById('pick-paper'), pi = document.getElementById('pick-ink');
-  function hex(c) { c = c.trim(); var m = c.match(/^rgb\((\d+)[ ,]+(\d+)[ ,]+(\d+)/); return m ? '#' + [1, 2, 3].map(function (i) { return (+m[i]).toString(16).padStart(2, '0'); }).join('') : c.toLowerCase(); }
-  function sync() {
-    var cs = getComputedStyle(root);
-    pp.value = hex(cs.getPropertyValue('--bp-paper')); pi.value = hex(cs.getPropertyValue('--bp-pen'));
-    document.getElementById('hex-paper').textContent = pp.value.toUpperCase(); document.getElementById('hex-ink').textContent = pi.value.toUpperCase();
+  // theme maker: the two tokens every component derives from, set on <html>
+  var root = document.documentElement, pickPaper = document.getElementById('pick-paper'), pickInk = document.getElementById('pick-ink');
+  var hexPaper = document.getElementById('hex-paper'), hexInk = document.getElementById('hex-ink'), themePick = document.getElementById('theme-pick');
+  var PRESETS = { streamlined: ['#050505', '#fffabd'], synthwave: ['#0D0221', '#FF2E97'], steampunk: ['#1B120C', '#E0A84A'] };
+  function toHex(c) { c = c.trim(); var m = c.match(/^rgb\((\d+)[ ,]+(\d+)[ ,]+(\d+)/); return (m ? '#' + [1, 2, 3].map(function (i) { return (+m[i]).toString(16).padStart(2, '0'); }).join('') : c).toUpperCase(); }
+  function norm(v) { v = v.trim().replace(/^#?/, '#'); if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + v[1] + v[1] + v[2] + v[2] + v[3] + v[3]; return /^#[0-9a-f]{6}$/i.test(v) ? v.toUpperCase() : null; }
+  function show() {                                   // read what the page is using now and put it in the controls
+    var cs = getComputedStyle(root), p = toHex(cs.getPropertyValue('--bp-paper')), i = toHex(cs.getPropertyValue('--bp-pen'));
+    pickPaper.value = p.toLowerCase(); pickInk.value = i.toLowerCase(); hexPaper.value = p; hexInk.value = i;
   }
-  var PRESETS = { synthwave: ['#1a0b2e', '#ff71ce'], steampunk: ['#2e1c12', '#e0b25c'], streamlined: ['#0a1f1c', '#7df5d2'] };
-  var presetBtns = document.querySelectorAll('[data-preset]');
-  function mark(name) { presetBtns.forEach(function (b) { var on = b.getAttribute('data-preset') === name; b.setAttribute('aria-pressed', on); b.classList.toggle('bp-btn--solid', on); }); }
-  presetBtns.forEach(function (b) { b.addEventListener('click', function () { var c = PRESETS[b.getAttribute('data-preset')]; root.style.setProperty('--bp-paper', c[0]); root.style.setProperty('--bp-pen', c[1]); sync(); mark(b.getAttribute('data-preset')); }); });
-  function reset() { mark(null); root.style.removeProperty('--bp-paper'); root.style.removeProperty('--bp-pen'); sync(); }
-  pp.addEventListener('input', function () { mark(null); root.style.setProperty('--bp-paper', pp.value); sync(); });
-  pi.addEventListener('input', function () { mark(null); root.style.setProperty('--bp-pen', pi.value); sync(); });
-  document.getElementById('pick-reset').addEventListener('click', reset);
-  sync();
+  function clearColors() { root.style.removeProperty('--bp-paper'); root.style.removeProperty('--bp-pen'); }
+  function choose(name) {
+    clearColors();
+    if (PRESETS[name]) { root.style.setProperty('--bp-paper', PRESETS[name][0]); root.style.setProperty('--bp-pen', PRESETS[name][1]); }
+    else bp.theme(name === 'whiteprint' ? 'whiteprint' : 'blueprint');
+    themePick.value = name; theme.checked = bp.theme() === 'whiteprint';
+    show();
+  }
+  function custom(token, v) { root.style.setProperty(token, v); themePick.value = 'custom'; show(); }
+  themePick.addEventListener('change', function () { choose(themePick.value); });
+  pickPaper.addEventListener('input', function () { custom('--bp-paper', pickPaper.value); });
+  pickInk.addEventListener('input', function () { custom('--bp-pen', pickInk.value); });
+  [[hexPaper, '--bp-paper', pickPaper], [hexInk, '--bp-pen', pickInk]].forEach(function (x) {
+    x[0].addEventListener('input', function () { var v = norm(x[0].value); if (v && x[0].value.replace('#', '').length >= 3) { root.style.setProperty(x[1], v); themePick.value = 'custom'; x[2].value = v.toLowerCase(); } });
+    x[0].addEventListener('change', show);            // on leaving the field, an invalid value snaps back to the real one
+  });
+  themePick.value = bp.theme() === 'whiteprint' ? 'whiteprint' : 'blueprint';
+  show();
 
   // buttons that raise a toast: data-toast="Title|Text|solid"
   document.addEventListener('click', function (e) {
