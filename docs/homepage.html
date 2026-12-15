@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blueprint Paper · Interfaces drawn like technical drawings</title>
+<meta name="description" content="A blueprint-themed, CSS-first UI kit. One stylesheet, native HTML elements, two themes and an optional 3 kB script.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="blueprint-paper.css">
+<script>try { var t = localStorage.getItem('bp-theme'); if (t && t !== 'blueprint') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<style>
+  /* homepage layout only: everything visual comes from the kit's classes and tokens.
+     The hero background is the one thing the kit does not have, so it lives here. */
+  html, body { margin: 0; min-height: 100%; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bp-grid) * 2 + var(--bp-3)); }
+  .skip { position: absolute; left: -999px; top: 8px; padding: 8px 12px; background: var(--bp-ink); color: var(--bp-ground); z-index: 50; }
+  .skip:focus { left: 8px; }
+  .wrap { width: 100%; max-width: 1184px; margin: 0 auto; padding: 0 max(var(--bp-5), env(safe-area-inset-right, 0px)) 0 max(var(--bp-5), env(safe-area-inset-left, 0px)); }
+
+  /* header: two grid squares tall, so the page grid lines up under it */
+  .head { position: sticky; top: 0; z-index: 25; height: calc(var(--bp-grid) * 2); background: var(--bp-ground); border-bottom: var(--bp-line) solid var(--bp-ink); }
+  .head .wrap { height: 100%; display: flex; align-items: center; gap: var(--bp-5); }
+  .brand { display: inline-flex; align-items: center; gap: var(--bp-3); text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
+  .brand:hover { text-decoration: none; }
+  .brand img { display: block; width: 22px; height: 22px; }
+  .head__links { display: flex; align-items: center; gap: var(--bp-5); margin-left: var(--bp-4); }
+  .head__links a { text-decoration: none; color: var(--bp-ink-78); }
+  .head__links a:hover { color: var(--bp-ink); text-decoration: underline; }
+  .head__right { margin-left: auto; display: flex; align-items: center; gap: var(--bp-3); }
+  .head__menu { display: none; }
+  .head .short { display: none; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: calc(var(--bp-grid) * 5) 0 calc(var(--bp-grid) * 3); border-bottom: var(--bp-line) solid var(--bp-ink); }
+  .hero__bg { position: absolute; inset: 0; pointer-events: none; --mx: 50%; --my: 40%; --cx: 50%; --cy: 40%; }
+  .hero__spot, .hero__cross { position: absolute; inset: 0; }
+  .hero__spot {           /* the page grid again, brighter, revealed around the pointer */
+    background-image:
+      linear-gradient(var(--bp-ink-62) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bp-ink-62) 1px, transparent 1px);
+    background-size: var(--bp-grid) var(--bp-grid); background-position: -1px -1px;
+    -webkit-mask-image: radial-gradient(circle 260px at var(--mx) var(--my), #000 0, rgba(0,0,0,.35) 45%, transparent 100%);
+            mask-image: radial-gradient(circle 260px at var(--mx) var(--my), #000 0, rgba(0,0,0,.35) 45%, transparent 100%);
+  }
+  .hero__cross {          /* a drafting crosshair that snaps to grid intersections */
+    -webkit-mask-image: radial-gradient(circle 420px at var(--cx) var(--cy), #000, transparent);
+            mask-image: radial-gradient(circle 420px at var(--cx) var(--cy), #000, transparent);
+  }
+  .hero__cross::before, .hero__cross::after { content: ""; position: absolute; border: 0 dashed var(--bp-ink-62); }
+  .hero__cross::before { left: var(--cx); top: 0; bottom: 0; border-left-width: 1px; }
+  .hero__cross::after  { top: var(--cy); left: 0; right: 0; border-top-width: 1px; }
+  .hero__coord { position: absolute; left: var(--cx); top: var(--cy); margin: 8px 0 0 8px; padding: 0 var(--bp-1); background: var(--bp-ground); color: var(--bp-ink-78); white-space: nowrap; }
+  .hero__draft {          /* compass-and-ruler construction: it draws itself once, then turns slowly */
+    position: absolute; left: 50%; top: calc(var(--bp-grid) * 9); width: 1200px; height: 900px; transform: translate(-50%, -50%);
+    -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent); mask-image: radial-gradient(closest-side, #000 62%, transparent);
+    color: var(--bp-ink);
+  }
+  .hero__draft .d { fill: none; stroke: currentColor; stroke-opacity: .42; stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draft-draw 2.8s var(--bp-ease) forwards; }
+  .hero__draft .d2 { animation-delay: .25s; } .hero__draft .d3 { animation-delay: .5s; } .hero__draft .d4 { animation-delay: .75s; } .hero__draft .d5 { animation-delay: 1s; }
+  .hero__draft .dash { fill: none; stroke: currentColor; stroke-opacity: .42; stroke-width: 1; stroke-dasharray: 5 9; stroke-dashoffset: 0; opacity: 0; animation: draft-fade 1.6s 1.2s var(--bp-ease) forwards; }
+  .hero__draft .ticks { fill: none; stroke: currentColor; stroke-opacity: .5; stroke-width: 12; stroke-dasharray: 1.1 19.8; transform-box: fill-box; transform-origin: center; animation: draft-spin 180s linear infinite; }
+  .hero__draft .sweep { transform-box: view-box; transform-origin: 0 0; animation: draft-spin 24s linear infinite; }
+  .hero__draft text { fill: currentColor; fill-opacity: .6; font: 400 10px var(--bp-font); letter-spacing: .14em; text-transform: uppercase; }
+  @keyframes draft-draw { to { stroke-dashoffset: 0; } }
+  @keyframes draft-fade { to { opacity: .9; } }
+  @keyframes draft-spin { to { transform: rotate(360deg); } }
+
+  .hero__inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--bp-5); }
+  .hero__badges { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--bp-2); }
+  .hero .hero__title { display: flex; flex-direction: column; align-items: center; gap: .08em; font-size: clamp(20px, 6.9vw, 64px); }
+  .hero__title > span { display: block; white-space: nowrap; }
+  .hero__sub { max-width: 54ch; }
+  .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--bp-4); }
+  .hero__install { width: min(100%, 340px); text-align: left; }
+
+  /* the control sheet under the hero */
+  .board-wrap { width: 100%; margin: calc(var(--bp-grid) * 2) auto 0; text-align: left; }
+  .board__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .board__grid > section { display: flex; flex-direction: column; gap: var(--bp-3); padding: var(--bp-4); border-left: var(--bp-line) solid var(--bp-ink); min-width: 0; }
+  .board__grid > section:first-child { border-left: 0; padding: 0; gap: 0; }
+  .board__grid > section:first-child .bp-list__row { border-left: 0; border-right: 0; }
+  .board__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--bp-3); }
+
+  /* sections */
+  .sec { padding: calc(var(--bp-grid) * 3) 0; border-bottom: var(--bp-line) solid var(--bp-ink); }
+  .sec__head { display: flex; flex-direction: column; gap: var(--bp-3); margin-bottom: var(--bp-6); }
+  .sec__head h2 { max-width: 24ch; }
+  .figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .figs > div { display: flex; flex-direction: column; gap: var(--bp-1); padding: var(--bp-5); border-left: var(--bp-line) solid var(--bp-ink-62); }
+  .figs > div:first-child { border-left: 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--bp-5); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bp-5); align-items: start; }
+  .feature { padding: var(--bp-5); gap: var(--bp-3); min-height: 200px; text-align: left; }
+  .feature__go { margin-top: auto; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bp-4); }
+  .demo-row { display: flex; flex-wrap: wrap; gap: var(--bp-3); align-items: center; }
+  .sample { padding: var(--bp-5); border: var(--bp-line) solid var(--bp-ink); display: flex; flex-direction: column; gap: var(--bp-4); }
+  .cta { padding: calc(var(--bp-grid) * 3) var(--bp-5); display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--bp-5); }
+  .foot { padding: calc(var(--bp-grid) * 2) 0 calc(var(--bp-grid) * 3); }
+  .foot__cols { display: grid; grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); gap: var(--bp-5); }
+  .foot__cols nav { display: flex; flex-direction: column; gap: var(--bp-2); }
+  .foot__cols nav a { text-decoration: none; color: var(--bp-ink-78); }
+  .foot__cols nav a:hover { color: var(--bp-ink); text-decoration: underline; }
+  .foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--bp-3); margin-top: var(--bp-6); padding-top: var(--bp-4); border-top: var(--bp-line) solid var(--bp-ink); }
+
+  @media (max-width: 900px) {
+    .head__links { display: none; }
+    .head__menu { display: block; }
+    .grid-3, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    .board__grid { grid-template-columns: minmax(0, 1fr); }
+    .board__grid > section { border-left: 0; border-top: var(--bp-line) solid var(--bp-ink); }
+    .board__grid > section:first-child { border-top: 0; }
+    .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .figs > div:nth-child(3) { border-left: 0; }
+    .figs > div:nth-child(n+3) { border-top: var(--bp-line) solid var(--bp-ink-62); }
+    .foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .foot__cols > :first-child { grid-column: 1 / -1; }
+    .hero__draft { width: 900px; height: 675px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+    .head__right .bp-switch-field > span:last-child, .head__github { display: none; }
+    .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero__actions .bp-btn { width: 100%; }
+    .hero__actions { width: 100%; }
+    .hero__coord { display: none; }
+    .head .wrap { gap: var(--bp-3); }
+    .head__right { gap: var(--bp-2); }
+    .brand { font-size: 13px; gap: var(--bp-2); }
+    .brand img { display: none; }
+    .head .long { display: none; }
+    .head .short { display: inline; }
+  }
+  @media (max-width: 400px) { .head__menu { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero__draft .d { stroke-dashoffset: 0; animation: none; }
+    .hero__draft .dash { opacity: .9; animation: none; }
+    .hero__draft .ticks, .hero__draft .sweep { animation: none; }
+  }
+</style>
+</head>
+<body class="bp-sheet">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- header -->
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="./homepage" aria-label="Blueprint Paper, home"><img src="favicon.svg" alt="" width="22" height="22"><span>Blueprint Paper</span></a>
+    <nav class="head__links bp-label--sm" aria-label="Page sections">
+      <a href="#features">Features</a>
+      <a href="#components">Components</a>
+      <a href="#themes">Themes</a>
+      <a href="#start">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="head__right">
+      <details class="bp-menu bp-menu--right head__menu">
+        <summary class="bp-btn bp-btn--sm">Menu</summary>
+        <div class="bp-menu__list" role="menu">
+          <a class="bp-menu__item" role="menuitem" href="#features">Features</a>
+          <a class="bp-menu__item" role="menuitem" href="#components">Components</a>
+          <a class="bp-menu__item" role="menuitem" href="#themes">Themes</a>
+          <a class="bp-menu__item" role="menuitem" href="#start">Install</a>
+          <a class="bp-menu__item" role="menuitem" href="#faq">FAQ</a>
+        </div>
+      </details>
+      <label class="bp-switch-field bp-tooltip bp-tooltip--below" data-tooltip="Switch theme"><span class="bp-switch bp-switch--light"><input type="checkbox" role="switch" id="theme" aria-label="Whiteprint theme"><span class="bp-switch__track"></span></span><span class="bp-label--sm">Whiteprint</span></label>
+      <a class="bp-btn bp-btn--sm bp-btn--ghost head__github" href="https://github.com/streamlinedesign/blueprint-paper">GitHub</a>
+      <a class="bp-btn bp-btn--sm bp-btn--solid" href="./"><span class="long">Documentation</span><span class="short">Docs</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true">
+      <svg class="hero__draft" viewBox="-600 -450 1200 900" focusable="false">
+        <defs>
+          <linearGradient id="sweep-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity=".18"/>
+          </linearGradient>
+        </defs>
+        <path class="d" pathLength="1" d="M-600 0H600"/>
+        <path class="d" pathLength="1" d="M0 -450V450"/>
+        <path class="d d4" pathLength="1" d="M-420 -420L420 420M420 -420L-420 420"/>
+        <circle class="d d1" pathLength="1" r="120"/>
+        <circle class="d d2" pathLength="1" r="210"/>
+        <circle class="d d3" pathLength="1" r="320"/>
+        <circle class="d d4" pathLength="1" r="440"/>
+        <circle class="dash" r="270"/>
+        <circle class="ticks" r="395"/>
+        <g class="sweep">
+          <path d="M0 0H440A440 440 0 0 0 381 -220Z" fill="url(#sweep-fill)"/>
+          <path class="d d5" pathLength="1" d="M0 0H440"/>
+        </g>
+        <text x="128" y="-72">R 120</text>
+        <text x="218" y="-72">R 210</text>
+        <text x="328" y="-72">R 320</text>
+        <text x="-84" y="-428">A</text>
+        <text x="72" y="436">A</text>
+      </svg>
+      <div class="hero__spot"></div>
+      <div class="hero__cross"></div>
+      <span class="hero__coord bp-label--sm" id="coord">X 0000 · Y 0000</span>
+    </div>
+
+    <div class="wrap hero__inner">
+      <div class="hero__badges">
+        <span class="bp-badge bp-badge--solid">v1.1.0</span>
+        <span class="bp-badge">CSS-first</span>
+        <span class="bp-badge bp-badge--dim">MIT</span>
+      </div>
+      <h1 class="bp-display bp-display--xl hero__title" id="hero-title">
+        <span>Interfaces drawn like</span>
+        <span class="bp-dim">technical drawings.</span>
+      </h1>
+      <p class="bp-text hero__sub bp-dim">Blueprint Paper is a UI kit for people who want software to look like a plan: one stylesheet, native HTML elements, two themes, and an optional 3&nbsp;kB script.</p>
+      <div class="hero__actions">
+        <a class="bp-btn bp-btn--solid bp-btn--lg bp-corners" href="./#install">Get started</a>
+        <a class="bp-btn bp-btn--lg bp-corners" href="./demo.html">See the demo</a>
+      </div>
+      <div class="hero__install"><pre data-code="copy"><code>npm install blueprint-paper</code></pre></div>
+
+      <!-- a live control sheet, built only from kit components -->
+      <div class="board-wrap" data-measure="w">
+        <section class="bp-card bp-card--heavy" aria-label="Example control sheet">
+          <header class="bp-card__title">
+            <div><span class="bp-label--sm bp-dim">Sheet 3</span><h3>Valve station</h3></div>
+            <div><span class="bp-label--sm bp-dim">Rev</span><span class="bp-label">B2</span></div>
+            <div><span class="bp-label--sm bp-dim">Status</span><span><span class="bp-badge bp-badge--solid">Live</span></span></div>
+          </header>
+          <div class="board__grid">
+            <section aria-label="Valves">
+              <div class="bp-list">
+                <div class="bp-list__row"><div class="bp-grow"><span class="bp-label">Valve A</span><span class="bp-text--sm bp-dim">Open · 62%</span></div><label class="bp-switch"><input type="checkbox" role="switch" aria-label="Valve A" checked><span class="bp-switch__track"></span></label></div>
+                <div class="bp-list__row"><div class="bp-grow"><span class="bp-label">Valve B</span><span class="bp-text--sm bp-dim">Standby</span></div><label class="bp-switch"><input type="checkbox" role="switch" aria-label="Valve B"><span class="bp-switch__track"></span></label></div>
+                <div class="bp-list__row"><div class="bp-grow"><span class="bp-label">Valve C</span><span class="bp-text--sm bp-dim">Not installed</span></div><label class="bp-switch"><input type="checkbox" role="switch" aria-label="Valve C" disabled><span class="bp-switch__track"></span></label></div>
+                <div class="bp-list__row"><div class="bp-grow"><span class="bp-label">Auto changeover</span><span class="bp-text--sm bp-dim">Swap A and B daily</span></div><label class="bp-switch"><input type="checkbox" role="switch" aria-label="Auto changeover" checked><span class="bp-switch__track"></span></label></div>
+              </div>
+            </section>
+            <section aria-label="Setpoints">
+              <div class="bp-field">
+                <label class="bp-field__label" for="b-flow">Target flow</label>
+                <div class="bp-input-group"><input class="bp-input" id="b-flow" value="412" inputmode="numeric"><span class="bp-input-group__addon">m³/h</span></div>
+              </div>
+              <div class="bp-field">
+                <label class="bp-field__label" for="b-scale">Scale</label>
+                <select class="bp-select" id="b-scale"><option>1 : 50</option><option selected>1 : 100</option><option>1 : 200</option></select>
+              </div>
+              <div class="bp-stack" style="gap:8px">
+                <div class="bp-readout"><span class="bp-label--sm bp-dim">Tank level</span><span class="bp-label--sm bp-num">68%</span></div>
+                <div class="bp-progress bp-progress--hatched" role="progressbar" aria-label="Tank level" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" style="--value:68%"><span class="bp-progress__bar"></span></div>
+              </div>
+            </section>
+            <section aria-label="Alarms">
+              <div class="bp-alert" role="status"><span class="bp-alert__title">Rev B2 ready</span><p class="bp-alert__text">Flange rating corrected to PN16.</p></div>
+              <div class="bp-choice-group">
+                <label class="bp-choice"><input type="checkbox" class="bp-checkbox" checked> Low level</label>
+                <label class="bp-choice"><input type="checkbox" class="bp-checkbox" checked> High pressure</label>
+                <label class="bp-choice"><input type="checkbox" class="bp-checkbox"> Vibration</label>
+              </div>
+              <div class="bp-row bp-wrap" style="gap:8px;margin-top:auto;justify-content:flex-end">
+                <button class="bp-btn bp-btn--sm bp-btn--ghost" type="button" data-toast="Reverted|Back to Rev B1.">Revert</button>
+                <button class="bp-btn bp-btn--sm bp-btn--solid" type="button" data-toast="Rev B2 issued|Sheets 3 and 7 are updated.">Issue revision</button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- numbers -->
+  <section class="sec" aria-label="The kit in numbers">
+    <div class="wrap">
+      <div class="figs bp-card">
+        <div><span class="bp-label--sm bp-dim">Components</span><span class="bp-display bp-display--md bp-num">22</span></div>
+        <div><span class="bp-label--sm bp-dim">Stylesheet, gzipped</span><span class="bp-display bp-display--md bp-num">8 <span class="bp-label--sm bp-dim">kB</span></span></div>
+        <div><span class="bp-label--sm bp-dim">Dependencies</span><span class="bp-display bp-display--md bp-num">0</span></div>
+        <div><span class="bp-label--sm bp-dim">Themes</span><span class="bp-display bp-display--md bp-num">2</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- features -->
+  <section class="sec" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="bp-label--sm bp-dim">01 · Features</span>
+        <h2 id="features-title">Built like a drawing set: precise, quiet, easy to read.</h2>
+        <p class="bp-prose bp-dim">No runtime, no build step, no framework to adopt. Link a stylesheet, add a class to the body, and draw.</p>
+      </div>
+      <div class="grid-3">
+        <a class="bp-card feature" href="./#install">
+          <span class="bp-label--sm bp-dim">A · Install</span><h3>CSS first</h3>
+          <p class="bp-text--sm">One stylesheet does the work. Use it from a CDN, or import only the tokens and the components you need.</p>
+          <span class="bp-label--sm feature__go">Read more →</span>
+        </a>
+        <a class="bp-card feature" href="./#accordion">
+          <span class="bp-label--sm bp-dim">B · Markup</span><h3>Native elements</h3>
+          <p class="bp-text--sm">Menus, accordions, tabs, dialogs and drawers sit on <code>&lt;details&gt;</code> and <code>&lt;dialog&gt;</code>, so they work without script.</p>
+          <span class="bp-label--sm feature__go">Read more →</span>
+        </a>
+        <a class="bp-card feature" href="./#tokens">
+          <span class="bp-label--sm bp-dim">C · Tokens</span><h3>One set of tokens</h3>
+          <p class="bp-text--sm">Paper, ink, a 26&nbsp;px grid, a spacing scale and three motion speeds. Change a token, not a component.</p>
+          <span class="bp-label--sm feature__go">Read more →</span>
+        </a>
+        <a class="bp-card feature" href="./#install">
+          <span class="bp-label--sm bp-dim">D · Cascade</span><h3>Layers, not !important</h3>
+          <p class="bp-text--sm">Styles live in cascade layers, so your own unlayered CSS overrides the kit without a specificity fight.</p>
+          <span class="bp-label--sm feature__go">Read more →</span>
+        </a>
+        <a class="bp-card feature" href="./#linework">
+          <span class="bp-label--sm bp-dim">E · Line work</span><h3>Drawn, not decorated</h3>
+          <p class="bp-text--sm">Hairlines, bold lines, dashed drafts and corner marks. Toggles read as hollow for off and filled for on.</p>
+          <span class="bp-label--sm feature__go">Read more →</span>
+        </a>
+        <a class="bp-card feature" href="./#themes">
+          <span class="bp-label--sm bp-dim">F · Themes</span><h3>Blueprint and Whiteprint</h3>
+          <p class="bp-text--sm">Navy paper with pale ink, or pale paper with navy ink. One attribute on the page swaps every component.</p>
+          <span class="bp-label--sm feature__go">Read more →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- components -->
+  <section class="sec" id="components" aria-labelledby="components-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="bp-label--sm bp-dim">02 · Components</span>
+        <h2 id="components-title">Twenty-two parts, ready to place on the sheet.</h2>
+        <p class="bp-prose bp-dim">These panels are the real thing, not screenshots. Click, type and tab through them.</p>
+      </div>
+
+      <div class="bp-tabset">
+        <input type="radio" name="showcase" id="sc1" checked><label class="bp-tab" for="sc1">Forms</label>
+        <input type="radio" name="showcase" id="sc2"><label class="bp-tab" for="sc2">Feedback</label>
+        <input type="radio" name="showcase" id="sc3"><label class="bp-tab" for="sc3">Data</label>
+        <div class="bp-tabset__panels">
+
+          <section class="bp-tabpanel bp-tabpanel--boxed">
+            <div class="grid-2">
+              <div class="form-grid">
+                <div class="bp-field" style="grid-column:1/-1">
+                  <label class="bp-field__label" for="s-title">Drawing title</label>
+                  <input class="bp-input" id="s-title" placeholder="Valve station, level 1">
+                  <p class="bp-field__hint">Shown in the title block.</p>
+                </div>
+                <div class="bp-field bp-field--invalid">
+                  <label class="bp-field__label" for="s-rev">Revision</label>
+                  <input class="bp-input" id="s-rev" value="B2" aria-invalid="true" aria-describedby="s-rev-hint">
+                  <p class="bp-field__hint" id="s-rev-hint">Revision B2 already exists.</p>
+                </div>
+                <div class="bp-field">
+                  <label class="bp-field__label" for="s-w">Width</label>
+                  <div class="bp-input-group"><input class="bp-input" id="s-w" value="2400" inputmode="numeric"><span class="bp-input-group__addon">mm</span></div>
+                </div>
+                <div class="bp-field" style="grid-column:1/-1">
+                  <label class="bp-field__label" for="s-notes">Notes</label>
+                  <textarea class="bp-textarea" id="s-notes" placeholder="Anything the fabricator should know."></textarea>
+                </div>
+              </div>
+              <div class="bp-stack" style="gap:24px">
+                <div class="bp-choice-group">
+                  <label class="bp-choice"><input type="checkbox" class="bp-checkbox" checked> Include dimensions</label>
+                  <label class="bp-choice"><input type="checkbox" class="bp-checkbox"> Include revision history</label>
+                </div>
+                <div class="bp-choice-group bp-choice-group--row">
+                  <label class="bp-choice"><input type="radio" class="bp-radio" name="paper" checked> A3</label>
+                  <label class="bp-choice"><input type="radio" class="bp-radio" name="paper"> A2</label>
+                  <label class="bp-choice"><input type="radio" class="bp-radio" name="paper"> A1</label>
+                </div>
+                <label class="bp-switch-field"><span class="bp-switch"><input type="checkbox" role="switch" checked><span class="bp-switch__track"></span></span><span class="bp-label--sm">Snap to grid</span></label>
+                <div class="demo-row">
+                  <button class="bp-btn bp-btn--solid" type="button">Save sheet</button>
+                  <button class="bp-btn" type="button">Preview</button>
+                  <button class="bp-btn bp-btn--ghost" type="button">Cancel</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bp-tabpanel bp-tabpanel--boxed">
+            <div class="grid-2">
+              <div class="bp-stack">
+                <div class="bp-alert" role="status"><span class="bp-alert__title">Rev B2 issued</span><p class="bp-alert__text">Flange rating corrected to PN16. Sheets 3 and 7 affected.</p></div>
+                <div class="bp-alert bp-alert--solid" role="alert"><span class="bp-alert__title">Target pressure above rating</span><p class="bp-alert__text">9.5 bar exceeds the 8.0 bar rating. The setpoint was not applied.</p></div>
+                <div class="bp-stack" style="gap:8px">
+                  <div class="bp-readout"><span class="bp-label--sm bp-dim">Upload</span><span class="bp-label--sm bp-num">40%</span></div>
+                  <div class="bp-progress" role="progressbar" aria-label="Upload" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--value:40%"><span class="bp-progress__bar"></span></div>
+                </div>
+              </div>
+              <div class="bp-stack">
+                <span class="bp-label--sm bp-dim">Toasts stack, fan out on hover and swipe away</span>
+                <div class="demo-row">
+                  <button class="bp-btn" type="button" data-toast="Saved|Rev B2 issued on sheets 3 and 7.">Show a toast</button>
+                  <button class="bp-btn" type="button" data-toast="Valve B closed|Closed by operator at 22:08.|solid">Solid toast</button>
+                  <button class="bp-btn bp-btn--ghost" type="button" id="toast-three">Stack three</button>
+                </div>
+                <hr class="bp-rule bp-rule--light">
+                <div class="bp-stack" style="gap:8px" aria-busy="true">
+                  <span class="bp-label--sm bp-dim">Loading</span>
+                  <span class="bp-skeleton bp-skeleton--line"></span>
+                  <span class="bp-skeleton bp-skeleton--line" style="width:72%"></span>
+                  <span class="bp-skeleton bp-skeleton--line bp-skeleton--sm" style="width:44%"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bp-tabpanel bp-tabpanel--boxed">
+            <div class="bp-stack" style="gap:24px">
+              <nav class="bp-breadcrumb" aria-label="Breadcrumb">
+                <a href="#components">Drawings</a><a href="#components">Valve station</a><span aria-current="page">Parts list</span>
+              </nav>
+              <div class="bp-table-wrap" tabindex="0"><table class="bp-table">
+                <caption>Parts list · sheet 3</caption>
+                <thead><tr><th>No.</th><th>Part</th><th>Material</th><th class="bp-num">Qty</th><th class="bp-num">Mass kg</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Valve, gate DN100</td><td>Cast iron</td><td class="bp-num">2</td><td class="bp-num">184.0</td></tr>
+                  <tr><td>2</td><td>Flange, DN100</td><td>S235</td><td class="bp-num">8</td><td class="bp-num">3.2</td></tr>
+                  <tr><td>3</td><td>Gasket, DN100</td><td>EPDM</td><td class="bp-num">8</td><td class="bp-num">0.1</td></tr>
+                  <tr><td>4</td><td>Base frame</td><td>S355</td><td class="bp-num">1</td><td class="bp-num">96.5</td></tr>
+                </tbody>
+              </table></div>
+              <nav class="bp-pagination" aria-label="Pages">
+                <a class="bp-pagination__item" href="#components" rel="prev" aria-label="Previous page">‹</a>
+                <a class="bp-pagination__item" href="#components">1</a>
+                <a class="bp-pagination__item" href="#components" aria-current="page">2</a>
+                <a class="bp-pagination__item" href="#components">3</a>
+                <span class="bp-pagination__gap">…</span>
+                <a class="bp-pagination__item" href="#components">12</a>
+                <a class="bp-pagination__item" href="#components" rel="next" aria-label="Next page">›</a>
+                <span class="bp-pagination__count">Sheet 2 of 12</span>
+              </nav>
+            </div>
+          </section>
+
+        </div>
+      </div>
+      <div class="demo-row" style="margin-top:24px">
+        <a class="bp-btn bp-btn--sm" href="./">Browse all components</a>
+        <span class="bp-text--sm bp-dim">Press <kbd class="bp-kbd">/</kbd> in the docs to search.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- themes -->
+  <section class="sec" id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="bp-label--sm bp-dim">03 · Themes</span>
+        <h2 id="themes-title">Navy paper by day, pale paper by lamplight.</h2>
+        <p class="bp-prose bp-dim">A theme only changes two colors. Every component follows, and <code>.bp-invert</code> swaps them for any one section. Flip the switch in the header and watch the whole page redraw.</p>
+      </div>
+      <div class="grid-2">
+        <div class="sample" aria-label="Sample in the page theme">
+          <div class="board__head"><span class="bp-label--sm bp-dim">Sheet 1</span><span class="bp-badge">Page theme</span></div>
+          <h3>Valve station</h3>
+          <div class="bp-stack" style="gap:8px">
+            <div class="bp-readout"><span class="bp-label--sm bp-dim">Flow</span><span class="bp-label--sm bp-num">412 m³/h</span></div>
+            <div class="bp-progress" role="progressbar" aria-label="Flow" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="--value:62%"><span class="bp-progress__bar"></span></div>
+          </div>
+          <div class="demo-row"><button class="bp-btn bp-btn--sm bp-btn--solid" type="button">Apply</button><button class="bp-btn bp-btn--sm" type="button">Revert</button></div>
+        </div>
+        <div class="sample bp-invert" aria-label="Sample with ink and paper swapped">
+          <div class="board__head"><span class="bp-label--sm bp-dim">Sheet 1</span><span class="bp-badge">.bp-invert</span></div>
+          <h3>Valve station</h3>
+          <div class="bp-stack" style="gap:8px">
+            <div class="bp-readout"><span class="bp-label--sm bp-dim">Flow</span><span class="bp-label--sm bp-num">412 m³/h</span></div>
+            <div class="bp-progress" role="progressbar" aria-label="Flow, inverted" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="--value:62%"><span class="bp-progress__bar"></span></div>
+          </div>
+          <div class="demo-row"><button class="bp-btn bp-btn--sm bp-btn--solid" type="button">Apply</button><button class="bp-btn bp-btn--sm" type="button">Revert</button></div>
+        </div>
+      </div>
+      <pre data-code style="margin-top:24px"><code>&lt;html data-theme="whiteprint"&gt;     pale paper, navy ink
+bp.theme('whiteprint');           set it, and remember it
+bp.theme('blueprint');            back to navy paper</code></pre>
+    </div>
+  </section>
+
+  <!-- install -->
+  <section class="sec" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="bp-label--sm bp-dim">04 · Install</span>
+        <h2 id="start-title">Two lines to your first sheet.</h2>
+      </div>
+      <div class="grid-2">
+        <section class="bp-card">
+          <header class="bp-card__title"><div><span class="bp-label--sm bp-dim">Option A</span><h3>From a CDN</h3></div></header>
+          <div class="bp-card__body">
+            <pre data-code="copy"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/blueprint-paper/dist/blueprint-paper.min.css"&gt;
+&lt;body class="bp-sheet"&gt;</code></pre>
+          </div>
+        </section>
+        <section class="bp-card">
+          <header class="bp-card__title"><div><span class="bp-label--sm bp-dim">Option B</span><h3>From npm</h3></div></header>
+          <div class="bp-card__body">
+            <pre data-code="copy"><code>npm install blueprint-paper
+
+import 'blueprint-paper';</code></pre>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="sec" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="bp-label--sm bp-dim">05 · Questions</span>
+        <h2 id="faq-title">Notes and general information.</h2>
+      </div>
+      <div class="bp-accordion" style="max-width:820px">
+        <details class="bp-accordion__item" name="faq" open>
+          <summary class="bp-accordion__summary">Is this a React or web component library?</summary>
+          <div class="bp-accordion__body"><p class="bp-text--sm">No. Blueprint Paper is CSS first: you write plain HTML and add classes. It works in any framework because it does not depend on one.</p></div>
+        </details>
+        <details class="bp-accordion__item" name="faq">
+          <summary class="bp-accordion__summary">Do I need JavaScript?</summary>
+          <div class="bp-accordion__body"><p class="bp-text--sm">Most components are pure CSS, and menus, accordions, tabs, dialogs and drawers use native <code>&lt;details&gt;</code> and <code>&lt;dialog&gt;</code>. The optional script adds toasts, measured dimension lines, theme switching and code blocks.</p></div>
+        </details>
+        <details class="bp-accordion__item" name="faq">
+          <summary class="bp-accordion__summary">Can I override the styles?</summary>
+          <div class="bp-accordion__body"><p class="bp-text--sm">Yes. Everything sits in the <code>bp.tokens</code>, <code>bp.base</code> and <code>bp.components</code> cascade layers, so your own unlayered CSS wins without <code>!important</code>.</p></div>
+        </details>
+        <details class="bp-accordion__item" name="faq">
+          <summary class="bp-accordion__summary">Can I use only some components?</summary>
+          <div class="bp-accordion__body"><p class="bp-text--sm">Yes. With npm you can import just the tokens, or the tokens plus individual component files.</p></div>
+        </details>
+        <details class="bp-accordion__item" name="faq">
+          <summary class="bp-accordion__summary">What is the license?</summary>
+          <div class="bp-accordion__body"><p class="bp-text--sm">MIT. Use it in personal and commercial projects.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- closing call to action -->
+  <section class="sec" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="bp-invert bp-card bp-card--heavy cta">
+        <span class="bp-label--sm">Ready when you are</span>
+        <h2 id="cta-title" class="bp-display bp-display--lg">Start drawing.</h2>
+        <p class="bp-text bp-prose">Read the docs, try the demo, or copy the install line and put a first sheet on screen in a minute.</p>
+        <div class="hero__actions">
+          <a class="bp-btn bp-btn--solid bp-btn--lg" href="./">Documentation</a>
+          <a class="bp-btn bp-btn--lg" href="https://github.com/streamlinedesign/blueprint-paper">View on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__cols">
+      <div class="bp-stack" style="gap:8px">
+        <span class="brand"><img src="favicon.svg" alt="" width="22" height="22"><span>Blueprint Paper</span></span>
+        <p class="bp-text--sm bp-dim bp-prose">A blueprint-themed, CSS-first UI kit.</p>
+      </div>
+      <nav aria-label="Docs"><span class="bp-label--sm bp-dim">Docs</span><a href="./#install">Install</a><a href="./#tokens">Tokens</a><a href="./#themes">Themes</a><a href="./#script">Script</a></nav>
+      <nav aria-label="Explore"><span class="bp-label--sm bp-dim">Explore</span><a href="./">Components</a><a href="./demo.html">Demo</a><a href="#faq">FAQ</a></nav>
+      <nav aria-label="Project"><span class="bp-label--sm bp-dim">Project</span><a href="https://github.com/streamlinedesign/blueprint-paper">GitHub</a><a href="https://www.npmjs.com/package/blueprint-paper">npm</a><a href="https://github.com/streamlinedesign/blueprint-paper/blob/main/CHANGELOG.md">Changelog</a></nav>
+    </div>
+    <div class="foot__base"><span class="bp-label--sm bp-dim">Blueprint Paper v1.1.0</span><span class="bp-label--sm bp-dim">MIT licensed</span></div>
+  </div>
+</footer>
+
+<script src="blueprint-paper.js"></script>
+<script>
+(function () {
+  // theme switch in the header, remembered per browser by bp.theme()
+  var theme = document.getElementById('theme');
+  theme.checked = bp.theme() === 'whiteprint';
+  theme.addEventListener('change', function () { bp.theme(theme.checked ? 'whiteprint' : 'blueprint'); });
+
+  // buttons that raise a toast: data-toast="Title|Text|solid"
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-toast]');
+    if (!b) return;
+    var p = b.getAttribute('data-toast').split('|');
+    bp.toast(p[0], p[1], { solid: p[2] === 'solid' });
+  });
+  document.getElementById('toast-three').addEventListener('click', function () {
+    [['Draft saved', 'Setpoints for Valve A.'], ['Rev B2 issued', 'Sheets 3 and 7.'], ['Valve B opened', 'Auto changeover at 06:40.']]
+      .forEach(function (m, i) { setTimeout(function () { bp.toast(m[0], m[1], { duration: 8000 }); }, i * 350); });
+  });
+
+  // hero background: a grid spotlight and a snapping crosshair follow the pointer, and drift on their own when it is idle
+  var hero = document.getElementById('top');
+  var bg = hero.querySelector('.hero__bg');
+  var coord = document.getElementById('coord');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var GRID = 26, W = 0, H = 0, tx = 0, ty = 0, x = 0, y = 0, lastMove = -1e9, visible = true, lastCell = '';
+  function size() { var r = hero.getBoundingClientRect(); W = r.width; H = r.height; }
+  size(); x = tx = W * .5; y = ty = H * .38;
+  window.addEventListener('resize', size);
+  hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect();
+    tx = e.clientX - r.left; ty = e.clientY - r.top; lastMove = performance.now();
+  });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) frame(); }).observe(hero);
+  function pad(n) { return String(n).padStart(4, '0'); }
+  function frame(now) {
+    if (!visible) return;
+    now = now || performance.now();
+    if (now - lastMove > 2500 && !calm) {             // idle: wander slowly across the sheet
+      tx = W * (.5 + .36 * Math.sin(now * .00031));
+      ty = H * (.42 + .26 * Math.sin(now * .00043 + 1.3));
+    }
+    var k = calm ? 1 : .09;
+    x += (tx - x) * k; y += (ty - y) * k;
+    var cx = Math.round((x + 1) / GRID) * GRID - 1, cy = Math.round((y + 1) / GRID) * GRID - 1;
+    bg.style.setProperty('--mx', x.toFixed(1) + 'px'); bg.style.setProperty('--my', y.toFixed(1) + 'px');
+    var cell = cx + ',' + cy;
+    if (cell !== lastCell) {
+      lastCell = cell;
+      bg.style.setProperty('--cx', cx + 'px'); bg.style.setProperty('--cy', cy + 'px');
+      coord.textContent = 'X ' + pad(cx + 1) + ' · Y ' + pad(cy + 1);
+    }
+    if (!calm || x !== tx || y !== ty) requestAnimationFrame(frame);
+  }
+  frame();
+  if (calm) hero.addEventListener('pointermove', function () { frame(); });
+})();
+</script>
+</body>
+</html>

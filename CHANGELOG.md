@@ -2,6 +2,14 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Until 1.0, minor versions may rename things.
 
+## [Unreleased]
+
+### Added
+- `docs/homepage.html`, a landing page built only from kit components, served at `/homepage`.
+
+### Changed
+- Toast is flat: one outline and no second sheet drawn behind it (no more double bottom and right borders).
+
 ## [1.1.0] - 2026-11-04
 
 ### Added
